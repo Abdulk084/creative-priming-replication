@@ -40,7 +40,7 @@
 
 ## Reproduce
 
-- Run the generation scripts from the repository root with `PYTHONPATH=replication`, because they import `cp.templates`, which lives in `replication/cp/`. Example: `PYTHONPATH=replication python kombine/exp3/gen3.py --out /tmp/gen3_rerun.jsonl`. Always pass `--out`: the default path is the released data file, and the scripts append to it.
+- Run the generation scripts from the repository root with `PYTHONPATH=replication`, because they import `cp.templates`, which lives in `replication/cp/`. Example: `PYTHONPATH=replication python kombine/exp3/gen3.py --out /tmp/gen3_rerun.jsonl`. Always pass `--out`: the default path is the released data file, and the scripts append to it. Exp 1's `src/gen.py` also requires `--items kombine/src/fig4_items.json`, and its default `--out` (`results/gen.jsonl`) is relative to the current directory, so from the repository root it writes a new file rather than appending to `kombine/results/gen.jsonl`; `exp2/gen2.py` and `exp3/gen3.py` default to their released files.
 - `src/gen.py`, `exp2/gen2.py` and `exp3/gen3.py` load Qwen3-1.7B in-process with `mlx_lm` (`mlx-community/Qwen3-1.7B-bf16`; Apple silicon). `src/gen.py` and `exp3/gen3.py` also need the trained primer weights, which are not in this repository: the scripts look for them at `models_lambda/cp_dev_s200/` under the repository root (a Qwen3-1.7B checkpoint, CP + deviation, step 200); `exp2/gen2.py` uses no primer. The scripts are published exactly as they ran.
 - Exp 3 rows carry their SHA-256 seeds. Exp 1 seeds came from Python's `hash()`, so Exp 1 is not seed-reproducible.
 - To re-score Exp 3, run `python -I score3.py --k 8` from `exp3/`. It needs `numpy` and `sentence-transformers`, and it reproduces `score3_output.txt`.
