@@ -1,0 +1,16 @@
+You are providing meta-level creative guidance, not solving the task.
+
+Below are a prompt and {k} planned directions for answering it. Turn each direction into one piece of advice of a few sentences (50 to 90 words) that would help another language model respond with more creative CONTENT. Focus on what substantive ideas, perspectives, or angles the response should explore — not on style, tone, or formatting.
+Each piece MUST be specific to this particular prompt - it should not be generic advice that could be applied to any prompt.
+
+Each piece will be given, alone, to a separate model that answers the prompt once, so it must stand alone: do not refer to the other pieces or the plan, and do not number them. Keep each piece faithful to its direction. The answer must still do exactly what the prompt asks and keep all its constraints; the advice must never push it to break them.
+
+Do not answer the prompt or include example content.
+
+Return only a JSON array of {k} strings, one per direction and in the same order, nothing else.
+
+Prompt:
+{original_prompt}
+
+Directions:
+{directions}

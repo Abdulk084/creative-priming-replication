@@ -1,0 +1,10 @@
+== exp2/results/gen2.jsonl
+  original      both-openings   0/140 =   0.0%  items with >=1: 0
+  no_example    both-openings  22/143 =  15.4%  items with >=1: 9
+  swapped       both-openings   0/144 =   0.0%  items with >=1: 0
+  per-item share no_example > original: 9+/0- (ties dropped), one-sided p=0.0020  [POST HOC]
+== results/gen.jsonl
+  direct        both-openings   0/143 =   0.0%  items with >=1: 0
+  cp_untrained  both-openings   0/142 =   0.0%  items with >=1: 0
+  cp_trained    both-openings   0/143 =   0.0%  items with >=1: 0
+  per-item share cp_trained > direct: 0+/0- (ties dropped), one-sided p=1.0000  [POST HOC]

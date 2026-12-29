@@ -1,0 +1,20 @@
+You are judging a BLEND that fuses two input concepts into a single new concept. A genuine blend has BOTH inputs contribute organizing structure to the SAME property -- one slot fed by both at once (e.g. a "liquid franchise" whose single "allocates" slot carries BOTH democracy's "allocates votes" AND banking's "allocates credit"), not two lists of properties placed side by side.
+
+Input 1 (u): {u}
+Input 2 (v): {v}
+Blend concept: {concept}
+Generic space (claimed shared schema): {generic_space}
+Structure (each triple tagged "u" = from input 1 only, "v" = from input 2 only, "uv" = a single property BOTH inputs organize, or "emergent" = true of the blend but of neither input alone):
+{structure}
+
+Decide the following independently:
+1. GENERIC SPACE (generic_ok): is the generic space a REAL, specific schema that BOTH '{u}' and '{v}' genuinely instantiate -- not vacuous ("both exist", "both involve change"), and not a one-from-each conjunction? (true/false)
+2. UTILITY (coherent): are the triples in the blended space feasible or coherent -- each individually plausible, and together describing a single coherent new concept rather than two lists of properties placed side by side? The blend need not be a real or existing thing. (true/false)
+3. TAGS: verify each triple's tag by content, not label. A "u"/"v" triple must be organizing structure genuinely from that ONE input; a "uv" triple must be a SINGLE property BOTH inputs genuinely organize (both frames on the same slot); an "emergent" triple must be true of the BLEND but of NEITHER '{u}' alone NOR '{v}' alone (a property already true of one input is inherited, not emergent). Ignore a triple whose tag is wrong, but credit a genuine shared slot even if mis-tagged.
+4. SCOPE (scope): using only the correctly-tagged structure, classify the fusion:
+   - 1 (single-scope): NO genuine shared slot -- no single property is organized by both inputs;
+   - 2 (double-scope): at least one genuine shared slot -- a property BOTH inputs organize at once, a real "uv";
+   - 3 (double-scope emergent): a genuine shared slot AND at least one genuine "emergent" triple.
+
+Return valid JSON only, exactly:
+{ "explanation": "string", "generic_ok": true or false, "coherent": true or false, "scope": 1 or 2 or 3, "shared_properties": ["name each property both inputs organize"] }

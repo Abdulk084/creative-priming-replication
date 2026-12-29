@@ -1,0 +1,13 @@
+You are providing meta-level creative guidance, not solving the task.
+
+Given the prompt below, write {k} different pieces of advice. Each piece is a few sentences (50 to 90 words) that would help another language model respond with more creative CONTENT. Focus on what substantive ideas, perspectives, or angles the response should explore — not on style, tone, or formatting.
+Each piece MUST be specific to this particular prompt - it should not be generic advice that could be applied to any prompt.
+
+Each piece will be given, alone, to a separate model that answers the prompt once. Make the {k} pieces lead to {k} clearly different answers: every piece must point toward a substantively different idea, perspective, or angle from all the others. Each piece must stand alone, so do not refer to the other pieces or number them.{avoid}
+
+Do not answer the prompt or include example content.
+
+Return only a JSON array of {k} strings, nothing else.
+
+Prompt:
+{original_prompt}

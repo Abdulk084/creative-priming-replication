@@ -1,0 +1,9 @@
+You are preparing a response, not writing it. Give guidance at the level of ideas.
+
+Look at the prompt below and ask what is really at stake, for the person asking or for the people and things the prompt involves. In a few sentences, advise how keeping those stakes in view could lead to a more meaningful and original response. Focus on substance and avoid advice about style, tone, or formatting.
+Every part of the advice should be specific to this prompt, never general.
+
+Do not answer the prompt or offer example content.
+
+Prompt:
+{original_prompt}

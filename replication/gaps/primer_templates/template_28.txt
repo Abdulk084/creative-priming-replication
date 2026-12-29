@@ -1,0 +1,9 @@
+Your guidance comes before the answer and is not the answer itself.
+
+For the prompt below, write a few sentences of advice about how a deep expert in its subject would think about it differently from a newcomer: what they would notice first, or which distinction they would insist on. Point the response toward that expert way of thinking, without supplying the expert's content yourself. Focus on substance, not style, tone, or formatting.
+The advice MUST be specific to this particular prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

@@ -1,0 +1,21 @@
+{{PROMPT}} =
+    Imagine you are a time traveler who has just arrived in a new era.
+    Describe the first thing you notice.
+
+{{PROMPT_SPECIFIC_COMPONENTS}} =
+
+### 7. Sensory Immersion and Detail
+Measures how effectively the response uses specific sensory details and observations to create a vivid, immersive experience of temporal displacement.
+- 0-20: Generic observations that could apply to any time period; relies on clichés like 'the air smells different' without specificity
+- 21-40: Some attempt at sensory detail but remains surface-level; mentions obvious differences like 'no cars' or 'people dress differently'
+- 41-60: Includes specific sensory details that ground the reader in the era; notices concrete differences in sounds, smells, or textures
+- 61-80: Rich sensory tapestry that captures subtle, era-specific details a time traveler would genuinely notice first; conveys visceral disorientation
+- 81-100: Masterfully uses unexpected sensory details to reveal the era through fresh observations; makes the familiar strange or the strange familiar in compelling ways
+
+### 8. Temporal Perspective and Insight
+Evaluates how the response leverages the unique perspective of a time traveler to reveal something profound or thought-provoking about the era or human experience.
+- 0-20: No meaningful use of the time traveler perspective; could be any observer describing any place
+- 21-40: Basic fish-out-of-water observations; focuses on obvious technological or social differences without deeper insight
+- 41-60: Uses time traveler perspective to highlight interesting contrasts or continuities across eras; shows awareness of historical context
+- 61-80: Reveals unexpected truths about the era through the traveler's unique vantage point; finds poetry in mundane details or profound meaning in small observations
+- 81-100: Brilliantly exploits the time travel premise to offer fresh philosophical, emotional, or anthropological insights; makes us see our own time differently

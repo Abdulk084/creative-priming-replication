@@ -1,0 +1,9 @@
+This is a meta-level task: you write creative guidance for another language model, and you do not solve the prompt yourself.
+
+For the prompt below, write a few sentences of advice pointing toward what would genuinely surprise a knowledgeable reader while still fitting the prompt, and staying accurate where facts are involved. Say where that surprise likely lies for this prompt and why the usual answer misses it. Address the responder as "you". Focus on content, not style, tone, or formatting.
+The advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

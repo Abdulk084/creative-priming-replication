@@ -1,0 +1,9 @@
+You are writing creative guidance, not a response.
+
+Read the prompt below and write a few sentences that give the responder pointed questions to ask before answering, phrased directly, for example as "Ask yourself...". The questions should all serve one line of thinking and open up ideas a first attempt would miss. Keep them about substance and reasoning, not style, tone, or formatting.
+Each question MUST be specific to this prompt; none should suit just any prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

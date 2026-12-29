@@ -1,0 +1,9 @@
+Give meta-level creative guidance for the prompt below. You are not responding to it.
+
+In a few sentences, advise what someone inside this situation would know that an outside observer would not: the practical realities and the things only experience teaches. Point the responder toward that inside knowledge as a source of fresher ideas, without spelling it out yourself, and keep within what the prompt asks. Speak to the responder directly, and leave style, tone, and formatting aside.
+The advice should be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

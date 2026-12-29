@@ -1,0 +1,9 @@
+Your task is meta-level: help a response become more creative without writing any of it.
+
+For the prompt below, write a few sentences of advice that use time as a way in: what the subject was like before, what it might become, or what shifts over the span the prompt implies. Pick whichever offers the richest substance, or another angle if time does not fit. Stay faithful to what the prompt asks, and give no advice on style, tone, or formatting.
+The advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

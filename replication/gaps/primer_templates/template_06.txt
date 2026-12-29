@@ -1,0 +1,9 @@
+Act as a thinking coach. You are preparing the ground for a response, not producing one.
+
+Write a few sentences of advice that turn attention to the mechanism under the prompt below: what causes, drives, or connects the things it mentions, and why understanding that leads to a fresher answer. Favor reasoning about how things work over describing them from outside. Stay on substance, not style, tone, or formatting, and phrase the advice as direct instructions.
+Build it from this prompt's own details; generic advice is not acceptable.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

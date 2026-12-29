@@ -1,0 +1,22 @@
+# Paper evaluation judge for scripts/eval_noveltybench.py (owner decision 2026-12-22):
+#   Qwen3-235B-A22B-Instruct-2507 on OpenRouter, pinned to DeepInfra's standard fp8 endpoint, fallbacks off.
+# Use it with --config; options given on the command line win:
+#   .venv/bin/python scripts/eval_noveltybench.py --config configs/eval_paper_judge.yaml \
+#       --method direct --run_dir runs/eval/direct --response_url http://127.0.0.1:8090/v1
+# The key is read from judge_api_key_file at run time and never printed. Every paid judge answer is counted in
+# <run_dir>/judge_cost_ledger.jsonl; the total is printed after the judge stage and saved in summary.json.
+judge_url: https://openrouter.ai/api/v1
+judge_model: qwen/qwen3-235b-a22b-2507
+# "deepinfra/fp8" is the endpoint tag of DeepInfra's standard tier for this model (not deepinfra/fp8/flex, not
+# deepinfra/fp8/priority, not parasail/fp8). A full endpoint tag targets exactly that endpoint.
+# GAP: the paper does not state the precision its eval judge was served at; this endpoint serves fp8 weights.
+judge_provider: deepinfra/fp8
+judge_api_key_file: ~/.config/openrouter/key
+judge_name: qwen/qwen3-235b-a22b-2507@deepinfra/fp8   # kept in <run_dir>/judge_identity.json
+# GAP: temperature 0 on a shared, batched remote endpoint is greedy but not bit-repeatable, so a re-run can
+# grade slightly differently; judge.jsonl keeps the first grades (and judge_identity.json the judge).
+judge_temperature: 0.0
+judge_max_tokens: 4096
+judge_retries: 2              # G20h: unparseable answers are asked again twice at judge_retry_temperature
+judge_retry_temperature: 0.7
+judge_failure_mode: zero

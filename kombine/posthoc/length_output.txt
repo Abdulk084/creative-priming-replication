@@ -1,0 +1,30 @@
+POST-HOC EXPLORATORY length check (plan 559fae4). Cannot change any registered verdict.
+
+=== Reproduction check: registered equal-n test on original embeddings ===
+  PRIMARY   cp_trained - direct: mean=+0.2059 sign 17+/1-/0
+  SECONDARY cp_untrained - direct: mean=+0.0881 sign 15+/3-/0
+  (must equal registered PRIMARY +0.2059 17+/1-, SECONDARY +0.0881 15+/3-)
+
+=== Length before and after truncation to W=8 words ===
+  direct        n=143 mean words full= 12.4 truncated= 8.0  shorter than 8: 0
+  cp_untrained  n=142 mean words full= 13.2 truncated= 7.7  shorter than 8: 19
+  cp_trained    n=143 mean words full= 16.4 truncated= 7.6  shorter than 8: 18
+
+=== L1 truncation: registered equal-n test on first-8-word embeddings ===
+  PRIMARY           cp_trained - direct: mean=+0.2564 sd=0.0976 sign 18+/0-/0 p=0.0000  -> SURVIVES (>=13/18)
+  SECONDARY         cp_untrained - direct: mean=+0.0776 sd=0.1171 sign 13+/5-/0 p=0.0481  -> SURVIVES (>=13/18)
+  TRAINING CONTRAST cp_trained - cp_untrained: mean=+0.1778 sd=0.1024 sign 17+/1-/0 p=0.0001  -> SURVIVES (>=13/18)
+
+=== L4 regression: per-response within-arm rho ~ item FE + arm + log(words) ===
+  item-cluster bootstrap, 2000 reps, seed 20261228; 95% percentile CI
+  WITHOUT log(words):
+    cp_trained - direct         +0.2056  [+0.1482, +0.2606]  -> SURVIVES (CI excludes 0)
+    cp_untrained - direct       +0.0891  [+0.0431, +0.1401]  -> SURVIVES (CI excludes 0)
+    cp_trained - cp_untrained   +0.1165  [+0.0776, +0.1529]  -> SURVIVES (CI excludes 0)
+  WITH log(words):
+    cp_trained - direct         +0.2191  [+0.1656, +0.2700]  -> SURVIVES (CI excludes 0)
+    cp_untrained - direct       +0.0882  [+0.0434, +0.1385]  -> SURVIVES (CI excludes 0)
+    cp_trained - cp_untrained   +0.1309  [+0.0950, +0.1645]  -> SURVIVES (CI excludes 0)
+    log(words) coefficient      -0.0792  [-0.1107, -0.0508]
+
+Interpretation rule (fixed in the plan): L1 survives AND L4 CI excludes 0 -> not explained by length by two routes; both fail -> consistent with length; split -> ambiguous.

@@ -1,0 +1,10 @@
+You are providing meta-level creative guidance, not solving the task.
+
+Given the prompt below, plan {k} different directions for a response. First decide which content dimensions really matter for THIS prompt. For a story or poem: who tells it, setting or era, the central conflict or image, how it ends. For a joke or riddle: the mechanism (pun, misdirection, absurd logic, and so on) and the topic. For a prompt that asks for one pick, a name, a number or a recommendation: a concrete situation, need or decision criterion of the person asking that would make a different answer the best one. For an opinion or advice prompt: a different reasoning lens, stakeholder or circumstance. Then spread the {k} directions across combinations of these dimensions so that no two of them lead to the same answer.
+
+Each direction is one line (10 to 25 words). Every direction must still lead to an answer that does exactly what the prompt asks and keeps all its constraints (length, number of sentences, format, a single pick when one is asked for). Do not name the answer itself and do not include example content. Content only: not style, tone, or formatting.{avoid}
+
+Return only a JSON array of {k} strings, nothing else.
+
+Prompt:
+{original_prompt}

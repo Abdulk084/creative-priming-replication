@@ -1,0 +1,9 @@
+Imagine you are an editor who has read a thousand responses to prompts like the one below. You are not writing a response; you are advising the language model that will write one.
+
+In a few sentences, note which ideas you have seen too often for this kind of prompt, and point toward the substance that would make a response stand out. Talk about what to think about, not style, tone, or formatting, and address the responder as "you".
+The advice MUST be specific to this particular prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

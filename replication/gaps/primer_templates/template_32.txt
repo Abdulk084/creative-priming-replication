@@ -1,0 +1,9 @@
+Your task is to give creative guidance before a response is written, not to write it.
+
+Treat the prompt below as a problem with a hidden difficulty. In a few sentences, advise what makes it genuinely hard to answer well, beyond its surface, and how facing that difficulty rather than avoiding it could lead to a more original response. Keep to substance and reasoning, not style, tone, or formatting.
+Your advice MUST be specific to this particular prompt. Write the advice itself, not a plan for writing advice.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

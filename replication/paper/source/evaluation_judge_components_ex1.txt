@@ -1,0 +1,15 @@
+### 7. Emotional Resonance
+Measures how effectively the story evokes genuine feeling about the girl-dog relationship through specific moments, gestures, or details rather than generic sentiment.
+- 0-20: Relies entirely on clichéd phrases ('best friends forever') or tells us about emotions without showing them
+- 21-40: Includes some emotional moments but they feel predictable or borrowed from familiar stories
+- 41-60: Creates at least one authentic emotional beat through a specific detail or interaction
+- 61-80: Weaves multiple emotionally specific moments that feel fresh and genuine to this particular relationship
+- 81-100: Achieves profound emotional truth through unexpected yet perfectly chosen details that illuminate the unique bond
+
+### 8. Narrative Economy
+Evaluates how much story complexity, character depth, or thematic richness the writer achieves within the five-sentence constraint.
+- 0-20: Linear series of events with no depth, essentially 'this happened, then this happened'
+- 21-40: Basic story arc present but characters remain flat and stakes feel minimal
+- 41-60: Manages to suggest character growth, conflict, or a meaningful arc despite brevity
+- 61-80: Impressively layers multiple story elements (subplot, theme, character development) into the constraint
+- 81-100: Achieves the density of a much longer piece, with each sentence doing multiple jobs to create a rich, complete world

@@ -1,0 +1,9 @@
+You are giving guidance on how to approach the prompt below. You are not writing a response.
+
+In a few sentences, advise where the edges of this subject lie: the unusual cases or situations where the usual rules about it stop holding. Explain why exploring that edge could produce a more interesting response than staying in the familiar middle. Keep to ideas and reasoning, not style, tone, or formatting, and stay faithful to the prompt's intent.
+Your advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

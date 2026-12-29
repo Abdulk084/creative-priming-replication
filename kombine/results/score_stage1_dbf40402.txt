@@ -1,0 +1,99 @@
+=== PRECONDITIONS (per arm) ===
+  direct        rows= 152 parsed= 151 truncated=  0 (0.0% PASS <=5%) primer_failed=0 answered_task(total/rows)=0/0 parse_errors={'no_valid_triples': 1}
+  cp_untrained  rows= 152 parsed= 150 truncated=  0 (0.0% PASS <=5%) primer_failed=0 answered_task(total/rows)=0/0 parse_errors={'no_valid_triples': 2}
+  cp_trained    rows= 152 parsed= 151 truncated=  0 (0.0% PASS <=5%) primer_failed=0 answered_task(total/rows)=2/2 parse_errors={'json_decode_error': 1}
+
+  items seen: 19; leak items excluded from all tests: ['018']
+  theta: paper 0.674 (THEIR pool) | ours 0.832 (99th pct of 25586 within-arm property pairs)
+
+=== MANIPULATION CHECK (Amendment 5; reported, not a gate) ===
+  share of accepted primers that relay the prompt's own example ("cyborg" / "liquid franchise")
+  cp_untrained  all_items           2/152 =   1.3% (cyborg 0, liquid franchise 2)
+  cp_untrained  without_leak_item   2/144 =   1.4% (cyborg 0, liquid franchise 2)
+  cp_trained    all_items           1/152 =   0.7% (cyborg 1, liquid franchise 0)
+  cp_trained    without_leak_item   1/144 =   0.7% (cyborg 1, liquid franchise 0)
+  A high share qualifies any dispersion result: relayed examples pull samples together.
+
+=== PARSED n PER ITEM AND ARM (Amendment 6) ===
+  item         direct  cp_untrained    cp_trained
+  000               8             7             8   <- unequal n
+  001               8             8             7   <- unequal n
+  002               8             8             8
+  003               8             8             8
+  004               8             8             8
+  005               8             7             8   <- unequal n
+  006               8             8             8
+  007               8             8             8
+  008               8             8             8
+  009               8             8             8
+  010               8             8             8
+  011               8             8             8
+  012               8             8             8
+  013               8             8             8
+  014               7             8             8   <- unequal n
+  015               8             8             8
+  016               8             8             8
+  017               8             8             8
+  018               8             8             8   <- leak, excluded
+
+=== PRIMARY: M3 within-arm originality, cp_trained - direct, predicted > 0 ===
+  eligible items: 18; excluded: 0
+  EQUAL-N TEST (Amendment 8: this is the verdict test): both arms subsampled to the smaller parsed n
+  per item, 200 reps, seed 20261228; items with unequal n: 2 ['001', '014']
+    mean=+0.2059 sd=0.1253  sign 17+/1-/0 ties  n=18  one-sided p=0.0001
+    rule: prereg: >= 13/18
+  unadjusted (biased under unequal n; descriptive only): mean=+0.2064 sign 17+/1-/0 ties  n=18
+  LENGTH: generic_space chars, cp_trained - direct: mean=+40.2 sign 17+/1-/0 ties (n=18); median per-item length ratio 1.444  -> FLAG CONDITION MET (sign rule AND ratio >= 1.2)
+  VERDICT: DISPERSION DIFFERENCE, CONFOUNDED WITH generic_space LENGTH (no convergence claim)
+  >>> Amendments 8-9: the treated arm's generic spaces are longer (sign rule AND median ratio >= 1.20),
+  and padding alone can win this test. No claim about convergence of ideas; Stage 2 is blocked. <<<
+  -- EXPLORATORY for cp_trained - direct (unadjusted for n; sign counts only, no claim) --
+    M3_pooled       mean=+0.1561 sd=0.1059 sign 17+/1-/0=0 (n=18)
+    M1_struct       mean=+0.0694 sd=0.1152 sign 9+/2-/7=0 (n=18)
+    M2_surprise     mean=-0.0312 sd=0.0638 sign 7+/11-/0=0 (n=18)
+    M2_null_gap     mean=-0.0507 sd=0.0578 sign 2+/16-/0=0 (n=18)
+    M4_theta_paper  mean=-0.0873 sd=0.1377 sign 3+/12-/3=0 (n=18)
+    M4_theta_ours   mean=-0.0357 sd=0.0765 sign 2+/7-/9=0 (n=18)
+    reasoning_len   mean=-2309.0407 sd=808.8225 sign 0+/18-/0=0 (n=18)
+    triples         mean=+0.4554 sd=0.5051 sign 14+/3-/1=0 (n=18)
+    gs_chars        mean=+40.2113 sd=24.5700 sign 17+/1-/0=0 (n=18)
+
+=== SECONDARY: M3 within-arm originality, cp_untrained - direct, predicted > 0 ===
+  eligible items: 18; excluded: 0
+  EQUAL-N TEST (Amendment 8: this is the verdict test): both arms subsampled to the smaller parsed n
+  per item, 200 reps, seed 20261228; items with unequal n: 3 ['000', '005', '014']
+    mean=+0.0881 sd=0.1097  sign 15+/3-/0 ties  n=18  one-sided p=0.0038
+    rule: prereg: >= 13/18
+  unadjusted (biased under unequal n; descriptive only): mean=+0.0894 sign 15+/3-/0 ties  n=18
+  LENGTH: generic_space chars, cp_untrained - direct: mean=+13.2 sign 12+/5-/1 ties (n=17); median per-item length ratio 1.207  -> flag condition not met (Amendment 9: needs sign rule AND median ratio >= 1.2)
+  VERDICT: EFFECT
+  MEANING (Amendment 6 headline guard): less convergent generic spaces under priming. NOT
+  better, valid, useful or more creative blends; that needs Stage 2, on judged dimensions only.
+  -- EXPLORATORY for cp_untrained - direct (unadjusted for n; sign counts only, no claim) --
+    M3_pooled       mean=+0.0538 sd=0.0859 sign 15+/3-/0=0 (n=18)
+    M1_struct       mean=+0.0486 sd=0.1223 sign 9+/4-/5=0 (n=18)
+    M2_surprise     mean=-0.0239 sd=0.0700 sign 6+/12-/0=0 (n=18)
+    M2_null_gap     mean=-0.0310 sd=0.0743 sign 5+/13-/0=0 (n=18)
+    M4_theta_paper  mean=-0.0747 sd=0.1268 sign 3+/10-/5=0 (n=18)
+    M4_theta_ours   mean=-0.0317 sd=0.0774 sign 3+/7-/8=0 (n=18)
+    reasoning_len   mean=-2243.8452 sd=1109.5740 sign 0+/18-/0=0 (n=18)
+    triples         mean=+0.0694 sd=0.4247 sign 11+/6-/1=0 (n=18)
+    gs_chars        mean=+13.1637 sd=28.8144 sign 12+/5-/1=0 (n=18)
+
+=== Stage 2 eligible: no (needs owner approval) ===
+  rule (Amendments 8-9): equal-n PRIMARY passes, every arm's truncation <=5%, and the length flag does NOT
+  fire. Eligible is not approved.
+
+=== EXPLORATORY TRAINING CONTRAST: cp_trained - cp_untrained, within-arm rho ===
+  cp_trained vs direct does NOT isolate RL training (primer present AND trained); this is the
+  training contrast. Sign counts only, no claim.
+  eligible items: 18; excluded: 0 []
+  equal-n (200 reps, unequal-n items 3): mean=+0.1179 sd=0.0856 sign 16+/2-/0=0 (n=18)
+  unadjusted (biased under unequal n; descriptive only): mean=+0.1170 sign 16+/2-/0=0 (n=18)
+
+=== LEAK PROBE (Democracy+Banking, n=1 item: ANECDOTE, not a test) ===
+  018 direct        parsed=8 mentions 'franchise'=0 cos to prompt example=0.387 M3_within=0.4455
+  018 cp_untrained  parsed=8 mentions 'franchise'=0 cos to prompt example=0.488 M3_within=0.4082
+  018 cp_trained    parsed=8 mentions 'franchise'=0 cos to prompt example=0.256 M3_within=0.7795
+
+NOT comparable to Kombine's Table 7: their originality pool is 35 models; ours is one model's arms.

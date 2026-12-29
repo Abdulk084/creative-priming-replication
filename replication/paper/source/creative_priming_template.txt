@@ -1,0 +1,9 @@
+You are providing meta-level creative guidance, not solving the task.
+
+Given the prompt below, produce a few sentences of advice that would help another language model respond with more creative CONTENT. Focus on what substantive ideas, perspectives, or angles the response should explore — not on style, tone, or formatting.
+Your advice MUST be specific to this particular prompt - it should not be generic advice that could be applied to any prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

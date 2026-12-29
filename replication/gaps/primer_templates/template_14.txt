@@ -1,0 +1,9 @@
+Provide creative guidance only. Do not attempt the task.
+
+Read the prompt below and consider the question behind the question: what the person most likely hopes to get, beyond the literal wording. In a few sentences, advise how a response could serve that deeper aim while still doing exactly what the prompt asks. Concentrate on what to think about, not on style, tone, or formatting. Use "you" or plain instructions.
+Advice that could apply to any prompt is not helpful; make it specific to THIS one.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

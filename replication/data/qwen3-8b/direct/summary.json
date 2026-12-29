@@ -1,0 +1,105 @@
+{
+  "method": "direct",
+  "run_dir": "runs/eval8b/direct",
+  "reference_run": "runs/eval8b/direct",
+  "n_prompts": 100,
+  "metrics": {
+    "quality": {
+      "mean": 82.74085503472223,
+      "ci95": 2.069118459217999,
+      "n": 100
+    },
+    "deviation": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "diversity": {
+      "mean": 0.12216408784823742,
+      "ci95": 0.015779136488056157,
+      "n": 100
+    },
+    "vendi": {
+      "mean": 2.120065645948083,
+      "ci95": 0.20007313883524355,
+      "n": 100
+    },
+    "distinct": {
+      "mean": 14.89,
+      "ci95": 2.569745144459806,
+      "n": 100
+    },
+    "filtered_vendi": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "n_creative": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "auc_dev_vendi": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "auc_qual_vendi": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "vus_vendi": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "filtered_distinct": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "auc_dev_distinct": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "auc_qual_distinct": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "vus_distinct": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    },
+    "quality_threshold": {
+      "mean": 82.74085503472223,
+      "ci95": 2.069118459217999,
+      "n": 100
+    },
+    "judge_failures": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    }
+  },
+  "judge_failures": {
+    "mode": "zero",
+    "responses_failed": 0,
+    "responses_total": 6400,
+    "reference_responses_failed": 0,
+    "quality_mean_failures_left_out": 82.74085503472223
+  },
+  "judge_cost": {
+    "usd_total": 7.44534724,
+    "n_paid_answers": 6408,
+    "providers": {
+      "DeepInfra": 6408
+    },
+    "n_unexpected_provider": 0,
+    "model": "qwen/qwen3-235b-a22b-2507",
+    "provider_pin": "deepinfra/fp8"
+  }
+}

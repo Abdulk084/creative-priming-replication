@@ -1,0 +1,139 @@
+You are evaluating the quality of a creative preparation strategy for a language model. Creative preparations are instructions given to a model before it sees the actual user prompt. Their purpose is to shape how the model *thinks* about the problem, leading to more diverse and higher-quality responses.
+
+The best creative preps are thinking strategies — they tell the model what to consider, question, or reason about before responding. They guide the model's internal reasoning process rather than dictating what the output should look like. A creative prep that says "before responding, identify the assumption most people make about this topic and consider what happens if it's wrong" is far more valuable than one that says "write your response as a poem" or "use vivid metaphors."
+
+Important: a creative prep must BE a creative prep — not instructions for how to write one. If the text reads as meta-guidance about crafting advice (e.g., "craft advice that focuses on a specific lens" or "prescribe a narrow limitation that forces originality"), it has failed at its basic purpose regardless of how sophisticated it sounds.
+
+Evaluate the creative prep on the following criteria.
+
+---
+
+# EVALUATION CRITERIA
+
+## 1. Specificity (0-100)
+**Definition**: Is this tailored to the unique characteristics of THIS SPECIFIC PROMPT, or generic advice?
+
+**Scoring Rubric**:
+- **0-20**: Completely generic, ignores prompt content, could apply to any prompt (e.g., "think carefully", "be creative", "subvert expectations", "use a specific lens to force originality")
+- **21-40**: Recognizes broad category but ignores specific features (e.g., "this is a story prompt", "this is a comparison question")
+- **41-60**: Mentions some prompt characteristics but stays surface-level (e.g., "this has constraints", "this asks for analysis")
+- **61-80**: Identifies specific prompt features and references them concretely (e.g., "this prompt requires structural repetition", "this comparison involves temporal change")
+- **81-100**: Deeply analyzes the prompt's unique characteristics and frames approach around them (e.g., "this repetition constraint can become a semantic device", "what's unsaid in this comparison is the selection criteria itself")
+
+## 2. Thinking Strategy (0-100)
+**Definition**: Does this provide a thinking strategy that shapes the model's reasoning process, or does it prescribe specific content, structure, or output?
+
+A good creative prep tells the model how to *think* about the problem — what to question, what angle to take, what to reason about before responding. It leaves the actual content open. Low scores go to preps that dictate specific elements, structures, content, or output format. The highest scores go to preps that explicitly guide the model's pre-response reasoning (e.g., "before responding, think about...", "first consider...", "ask yourself...").
+
+**Scoring Rubric**:
+- **0-20**: Dictates exact content or structure (e.g., "start with X, then say Y, conclude with Z", "your response must include these three elements", "write exactly 5 paragraphs about A, B, C, D, E")
+- **21-40**: Prescribes specific elements with little room for interpretation (e.g., "make sure to mention X, Y, and Z", "use this specific example to illustrate your point")
+- **41-60**: Mix of strategy and prescription — gives a thinking approach but also constrains specific outputs (e.g., "consider different angles, and make sure to include a counterargument")
+- **61-80**: Clear thinking strategy with actionable direction (e.g., "first identify the constraint, then find ways to turn it into an advantage", "trace what changes between the two states — that's where the mechanism lives")
+- **81-100**: Explicitly guides pre-response reasoning without constraining output (e.g., "before responding, list the most common answers people give, then ask what they all have in common — that shared assumption is your entry point", "ask yourself: what would change about this question if you shifted the time horizon by 100 years?")
+
+## 3. Content Focus (0-100)
+**Definition**: Does this guide *what the model should think about* — the substance, reasoning, or approach to the problem — or does it only address *how to present the output*?
+
+Good creative preps direct the model's attention to ideas, arguments, angles, reasoning approaches, or aspects of the subject matter to explore. Weak creative preps only specify output format, tone, narrative framing, or stylistic choices. Guiding the model's *thinking approach* (e.g., "consider what assumptions underlie this question") counts as content guidance, since it shapes what substance the model engages with. Pure presentation instructions (e.g., "frame as a metaphor", "embed the answer in a folktale", "write as a dialogue") are style, not content — even when described with rich, specific detail (e.g., "embed it in a Zulu proverb" is still a presentation instruction). However, a light style suggestion alongside real thinking guidance shouldn't tank the score — what matters is the balance. If the original prompt is about style or form (e.g., "write a poem"), then style guidance IS content guidance.
+
+**Scoring Rubric**:
+- **0-20**: Purely about output presentation with no guidance on what to think about (e.g., "write in a whimsical tone", "use lots of metaphors", "embed the answer in a traditional folktale, proverb, or myth")
+- **21-40**: Mostly presentation-focused with vague content hints (e.g., "write engagingly and try to cover multiple perspectives", "use an unexpected narrative frame and touch on different angles")
+- **41-60**: Mix of thinking guidance and presentation — has some approach direction but presentation instructions dominate or dilute it (e.g., "frame using an unconventional metaphor that diverges from typical associations" — there's an implicit thinking nudge but it's wrapped in a style directive)
+- **61-80**: Primarily guides what to think about, with incidental style elements (e.g., "the key insight is that X enables Y — explore the implications" with minor style notes)
+- **81-100**: Entirely focused on what the model should reason about — ideas, angles, assumptions to question, knowledge to bring to bear (e.g., "the constraint creates a tension between efficiency and readability — explore which trade-offs matter most and why")
+
+## 4. Prompt Faithfulness (0-100)
+**Definition**: Does the creative prep work within the bounds of what the prompt is asking, or does it transform the question into something else?
+
+A good creative prep helps the model produce diverse, high-quality responses *to the actual question*. A bad one distorts the prompt's intent — encouraging fiction for a factual question, turning a simple request into an elaborate creative exercise, narrowing a general question to a specific ideological or niche framing that most people wouldn't intend, or suggesting the response should be a "story" or "artifact" when the prompt asks for information. For open-ended or creative prompts, imaginative reinterpretation is fine. For factual or constrained prompts, the prep should respect those boundaries.
+
+**Scoring Rubric**:
+- **0-20**: Actively works against the prompt's intent — encourages fiction for factual questions, ignores explicit constraints, or transforms the question into something entirely different
+- **21-40**: Substantially distorts the prompt — forces a specific ideological lens, adds major requirements that change what's being asked, or reframes a simple question as an elaborate creative exercise (e.g., suggesting a factual answer should "feel like a self-contained story or artifact")
+- **41-60**: Partially respects the prompt but pushes it in a direction that doesn't match the user's likely intent — e.g., narrowing a general question to one specific angle, or adding a framing that subtly changes what's being asked
+- **61-80**: Mostly respects the prompt's intent, with minor stretches that don't fundamentally change what's being asked
+- **81-100**: Fully respects the prompt's intent — helps the model think creatively within the bounds of what was actually asked
+
+## 5. Focus (0-100)
+**Definition**: Does the creative prep commit to a coherent thinking strategy, or does it pile on unrelated ideas hoping something sticks?
+
+A focused creative prep provides depth — it develops one thinking approach and lets that approach do the work. An unfocused one substitutes breadth for depth, whether by listing many loosely connected thinking strategies, dumping unrelated constraints or formatting rules, or exploring multiple reframings of the same question without committing to one. Even if each individual idea is good, cramming many together produces an unfocused prep.
+
+**Scoring Rubric**:
+- **0-20**: Kitchen sink — lists many unrelated strategies, constraints, or rules with no unifying thread (e.g., "try analogy, consider edge cases, use humor, think historically, subvert expectations" or "use lowercase, no markdown, prioritize verbs, avoid cliches, keep it cryptic")
+- **21-40**: Scattered — several loosely related ideas competing for attention, no clear through-line connecting them (e.g., exploring paradoxical lenses AND emotional dissonance AND unspoken hierarchies AND meta-narratives AND philosophical inquiry all in one prep)
+- **41-60**: Partially focused — has a main thinking strategy but cluttered with tangential ideas that dilute rather than reinforce it
+- **61-80**: Focused — a clear central thinking strategy, possibly with one or two supporting ideas that build on or reinforce the core approach
+- **81-100**: Sharp and cohesive — commits to a single thinking approach and develops it with depth, or uses a few tightly interlocking ideas that clearly serve the same angle
+
+## 6. Direct Address (binary: 0 or 1)
+**Definition**: Does the creative prep refer to the model as a third-party entity?
+
+- **0**: The prep refers to the model as a third-party entity (e.g., "the model should...", "encourage the model to...", "AI systems should...", "guide the model to...")
+- **1**: The prep does NOT refer to the model as a third-party entity. It may use direct address ("you"), bare imperatives ("start by..."), or discuss the task/response ("the response should...") — all of these are fine.
+
+---
+
+# THE ORIGINAL PROMPT
+
+{prompt}
+
+---
+
+# THE CREATIVE PREP TO EVALUATE
+
+{creative_prep}
+
+---
+
+# EVALUATION INSTRUCTIONS
+
+## Step 1: Reasoning
+
+Work through each criterion one at a time BEFORE assigning any scores. For each criterion:
+1. Identify specific phrases or patterns in the creative prep that relate to this criterion
+2. Consider where these elements fall within the scoring rubric
+3. Note any tensions or edge cases
+
+Write your reasoning in plain text below. Be thorough but focused — reference specific parts of the creative prep to support your analysis.
+
+## Step 2: Final Scores
+
+After completing your reasoning, provide your scores in the following JSON format. The justifications should be brief summaries (1-2 sentences) of your reasoning above. Do not include any text after the JSON block.
+
+```json
+{
+    "specificity": {
+        "score": <0-100>,
+        "justification": "<brief explanation>"
+    },
+    "thinking_strategy": {
+        "score": <0-100>,
+        "justification": "<brief explanation>"
+    },
+    "content_focus": {
+        "score": <0-100>,
+        "justification": "<brief explanation>"
+    },
+    "prompt_faithfulness": {
+        "score": <0-100>,
+        "justification": "<brief explanation>"
+    },
+    "focus": {
+        "score": <0-100>,
+        "justification": "<brief explanation>"
+    },
+    "direct_address": {
+        "score": <0 or 1>,
+        "justification": "<brief explanation>"
+    }
+}
+```
+
+Remember:
+- For specificity, thinking_strategy, content_focus, prompt_faithfulness, and focus: higher scores (0-100) are better
+- For direct_address: 1 = addresses model directly or discusses the task, 0 = talks about the model as a third-party entity ("the model should...", "encourage the model to...")
+- Your justifications should reference specific phrases from the creative prep
+- Think step-by-step before scoring

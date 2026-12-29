@@ -1,0 +1,14 @@
+{
+  "primers_file": "runs/ceiling_haiku/indep/primers.jsonl",
+  "primer_source": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a helpful assistant.",
+    "effort": "low",
+    "n": 64,
+    "arm": "indep",
+    "set_chunk": 16,
+    "n_prompts": 100,
+    "cli_flags": "--tools '' --setting-sources local"
+  },
+  "note": "primers read from a file (ceiling check, not in the paper); primer_* settings in eval_args.json unused"
+}

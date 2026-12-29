@@ -1,0 +1,22 @@
+rows dropped as under 8 words: {'direct': 1, 'cp_trained': 17}
+(a) under-8-word rows dropped: eligible 17/18, excluded ['013'], prefix-M3 {'n': 17, 'positive': 17, 'negative': 0, 'ties': 0, 'p_one_sided': 7.62939453125e-06, 'rule': 'FALLBACK (R2, n=17 != 18): exact one-sided p < 0.05', 'effect': True, 'mean': 0.23480438945048, 'sd': 0.05542888461737705}
+(b) 5-word prefix, under-5 counts: {'direct': (0, 143), 'cp_trained': (12, 140)}
+(b) 5-word prefix: eligible 18/18, excluded [], prefix-M3 {'n': 18, 'positive': 17, 'negative': 1, 'ties': 0, 'p_one_sided': 7.2479248046875e-05, 'rule': 'prereg: >= 13/18', 'effect': True, 'mean': 0.25082182895806104, 'sd': 0.08383884478358967}
+short cp_trained generic spaces (under 8 words):
+   000 0 'temporal resonance in material degradation'
+   001 3 'Dynamic Harmonic Resonance'
+   002 0 'Ethical Risk Cascades'
+   002 4 'Operational Continuum of Rule-Embedded Action'
+   004 0 'resilient collapse'
+   005 2 'a systemic loop of unmet need'
+   005 4 'Dynamic Heat-Mind Synergy'
+   006 0 'the cyclical archive of shared trauma'
+   006 5 'the architecture of deterministic probabilistic systems'
+   008 3 'temporal recursive frameworks'
+   013 2 'Chrono-Centric Regression'
+   013 3 'Reframed Truth Nexus'
+   013 6 'ecosystem resilience'
+   016 3 'A Symbiotic Regulatory Network'
+   016 4 'Dynamic Equilibrium Fractals'
+   017 3 'Self-Optimizing Truth-Ref Network'
+   017 7 'recursive paradoxical architecture'

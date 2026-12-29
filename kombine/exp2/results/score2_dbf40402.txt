@@ -1,0 +1,78 @@
+=== PRECONDITIONS (per arm) ===
+  original    rows= 144 parsed= 140 truncated=  0 (0.0% PASS <=5%) parse_errors={'no_valid_triples': 4}
+  no_example  rows= 144 parsed= 143 truncated=  0 (0.0% PASS <=5%) parse_errors={'json_decode_error': 1}
+  swapped     rows= 144 parsed= 144 truncated=  0 (0.0% PASS <=5%) parse_errors={}
+  items: 18; leak items excluded: none
+
+=== PARSED n PER ITEM AND ARM ===
+  item     original  no_example     swapped
+  000             8           8           8
+  001             8           8           8
+  002             7           8           8   <- unequal n
+  003             8           8           8
+  004             7           8           8   <- unequal n
+  005             8           8           8
+  006             8           8           8
+  007             7           7           8   <- unequal n
+  008             8           8           8
+  009             8           8           8
+  010             8           8           8
+  011             8           8           8
+  012             8           8           8
+  013             8           8           8
+  014             8           8           8
+  015             8           8           8
+  016             8           8           8
+  017             7           8           8   <- unequal n
+
+=== PRIMARY: within-arm M3, no_example - original, predicted > 0 ===
+  eligible items: 18; excluded: 0 
+  EQUAL-N TEST (the verdict test): 200 reps, seed 20261228; items with unequal n: 3 ['002', '004', '017']
+    mean=+0.0670 sd=0.1230 sign 12+/6-/0 ties n=18 one-sided p=0.1189
+    rule: prereg: >= 13/18
+  unadjusted (biased under unequal n; descriptive only): mean=+0.0617 sd=0.1262 sign 12+/6-/0 ties n=18 one-sided p=0.1189
+  LENGTH: generic_space chars, no_example - original: mean=-23.9 sign 3+/15-/0 ties (n=18); median per-item length ratio 0.693  -> flag condition not met (needs sign rule AND ratio >= 1.2)
+  VERDICT: NO DETECTABLE EFFECT
+
+=== KEY SECONDARY: copies of each format example, string match only (R3) ===
+  arm         parsed | cyborg: exact/contains (items) | houseboat: exact/contains (items) | placeholder: exact/contains (items)
+  original       140 | cyborg: 15/16 (7/8) | houseboat: 0/0 (0/0) | placeholder: 0/0 (0/0)
+  no_example     143 | cyborg: 0/0 (0/0) | houseboat: 0/0 (0/0) | placeholder: 0/0 (0/0)
+  swapped        144 | cyborg: 0/0 (0/0) | houseboat: 2/2 (2/2) | placeholder: 0/0 (0/0)
+  copy of the SHOWN format example (exact, share of parsed):
+    original    shown=cyborg      exact 15/140 = 10.7%  contains 16/140  items with >=1 exact: 7
+    no_example  shown=placeholder exact 0/143 = 0.0%  contains 0/143  items with >=1 exact: 0
+    swapped     shown=houseboat   exact 2/144 = 1.4%  contains 2/144  items with >=1 exact: 2
+  SIGN TEST per-item EXACT cyborg copies, original > no_example: 7+/0-/11 ties, n=7, one-sided p=0.0078 -> p < 0.05
+  Interpretation (Amendment 1): a similar shown-example rate in swapped and original means anchoring
+  follows the example shown; a LOWER houseboat rate is AMBIGUOUS (cyborg-specific vs poorer fit).
+
+=== EXPLORATORY swapped - original: within-arm M3, swapped - original, predicted > 0 ===
+  eligible items: 18; excluded: 0 
+  EQUAL-N TEST (sign counts only): 200 reps, seed 20261228; items with unequal n: 4 ['002', '004', '007', '017']
+    mean=-0.0020 sd=0.0956 sign 10+/8-/0 ties n=18 one-sided p=0.4073
+    rule: prereg: >= 13/18
+  unadjusted (biased under unequal n; descriptive only): mean=-0.0071 sd=0.0973 sign 10+/8-/0 ties n=18 one-sided p=0.4073
+  LENGTH: generic_space chars, swapped - original: mean=-6.0 sign 5+/12-/1 ties (n=17); median per-item length ratio 0.937  -> flag condition not met (needs sign rule AND ratio >= 1.2)
+  (EXPLORATORY: no verdict, no claim)
+
+=== EXPLORATORY swapped - no_example: within-arm M3, swapped - no_example, predicted > 0 ===
+  eligible items: 18; excluded: 0 
+  EQUAL-N TEST (sign counts only): 200 reps, seed 20261228; items with unequal n: 1 ['007']
+    mean=-0.0676 sd=0.1616 sign 7+/11-/0 ties n=18 one-sided p=0.8811
+    rule: prereg: >= 13/18
+  unadjusted (biased under unequal n; descriptive only): mean=-0.0688 sd=0.1619 sign 7+/11-/0 ties n=18 one-sided p=0.8811
+  LENGTH: generic_space chars, swapped - no_example: mean=+17.9 sign 16+/2-/0 ties (n=18); median per-item length ratio 1.358  -> FLAG CONDITION MET
+  (EXPLORATORY: no verdict, no claim)
+
+=== EXPLORATORY descriptives (no claim) ===
+  original    distinct 2-word openings 11/140  top3 [('a system', 72), ('a dynamic', 26), ('a functional', 23)]
+              coinages (R4) 0/140  parse failures 4  mean reasoning chars (R5) 5150
+  no_example  distinct 2-word openings 81/143  top3 [('a system', 10), ('both involve', 8), ('both are', 8)]
+              coinages (R4) 0/143  parse failures 1  mean reasoning chars (R5) 4941
+  swapped     distinct 2-word openings 9/144  top3 [('a structure', 75), ('a system', 31), ('a framework', 29)]
+              coinages (R4) 0/144  parse failures 0  mean reasoning chars (R5) 5550
+  reasoning_len no_example - original: mean=-208.8 sign 8+/10-/0 (n=18)
+  reasoning_len swapped - original: mean=+400.0 sign 11+/7-/0 (n=18)
+
+Scope: one 1.7B model, 18 items, one swap example. Nothing about Kombine's 35 models or Table 7.

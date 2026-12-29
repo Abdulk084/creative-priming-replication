@@ -1,0 +1,10 @@
+{
+ "identity": {
+  "judge_name": "qwen/qwen3-235b-a22b-2507@deepinfra/fp8",
+  "judge_model": "qwen/qwen3-235b-a22b-2507",
+  "judge_provider": "deepinfra/fp8",
+  "judge_host": "openrouter.ai",
+  "judge_temperature": 0.0,
+  "judge_max_tokens": 4096
+ }
+}

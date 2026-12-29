@@ -1,0 +1,9 @@
+Your job is to plant a line of thinking, not to produce an answer.
+
+For the prompt below, write a few sentences of advice that follow the subject further than usual: the knock-on effects, or what happens after the obvious first answer. Name the consequence most worth exploring for this prompt and why, as direct advice to the responder ("you"). Keep it about substance and reasoning, not style, tone, or formatting.
+It MUST be specific to this particular prompt. Generic advice will not help.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

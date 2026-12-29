@@ -1,0 +1,115 @@
+# DARLING baseline (paper Section 2.2.2; Li et al. 2025, arXiv 2509.02534; gaps/GAPS.md G18, G20i;
+# gaps/chosen_config.json "baselines.darling") at the scale of configs/cp_small_lora_fallback.yaml.
+# The policy is the RESPONSE model (Qwen3-1.7B, LoRA r 64): it samples G = 8 responses per prompt from the plain
+# prompt and is trained on r = raw Skywork score x max(partition diversity, 0.1), A = r - group mean (no std).
+# Partitions: dogtooth/similarity-classifier-f168-hf (ModernBERT), P(similar) > 0.32, every pair, union-find.
+#   TRAIN_SCRIPT=scripts/train_baseline.py RESTART_LOG=logs/train_restarts_darling.log \
+#       scripts/run_train_resumable.sh --config configs/darling_small_lora.yaml
+# The paper's other DARLING row (with the deviation factor; needs the response server for missing references):
+#   ... --config configs/darling_small_lora.yaml --use_deviation --output_dir runs/darling_small_lora_dev
+# Do not run it at the same time as another training run (the 40 GB GPU limit; reference_file appends).
+
+method: darling
+
+# ---- models and servers ----
+policy_model: Qwen/Qwen3-1.7B
+response_url: http://127.0.0.1:8090/v1   # only used with use_deviation (missing reference responses, G9)
+response_model: default_model
+response_max_retries: null
+response_max_backoff: 600.0
+response_top_k: 0
+resp_min_p: 0.0
+response_concurrency: 32
+# The training grader: in the baselines it is used ONLY by the minors check (owner rule), same pin as CP.
+judge_url: https://openrouter.ai/api/v1
+judge_model: meta-llama/llama-3.3-70b-instruct
+judge_provider: deepinfra/turbo
+judge_api_key_file: ~/.config/openrouter/key
+judge_name: meta-llama/llama-3.3-70b-instruct@deepinfra/turbo
+judge_timeout: 900.0
+judge_max_retries: null
+judge_max_backoff: 600.0
+judge_concurrency: 16
+rm_model: Skywork/Skywork-Reward-V2-Llama-3.1-8B
+rm_dtype: bfloat16
+rm_batch_size: 8
+rm_unload: true            # load the RM (about 15 GB) only to score, then free it
+rm_cache: true
+embed_model: Qwen/Qwen3-Embedding-0.6B   # only loaded with use_deviation
+classifier_model: dogtooth/similarity-classifier-f168-hf
+classifier_tokenizer: answerdotai/ModernBERT-base
+classifier_batch_size: 8
+classifier_max_tokens: 1022   # G18: DARLING's 2048-token pair input, split in half
+partition_threshold: 0.32
+partition_shortcut: unigram   # DARLING's rule for two answers of at most 5 words
+diversity_floor: 0.1
+
+# ---- data ----
+train_file: data/prepared/train_cp.jsonl
+discard_file: data/prepared/discard_ids.json
+minors_check: true
+reference_file: data/reference/qwen3-1.7b.jsonl
+# GAP: our choice. Same prompts, order and probe prompts as the CP run (copied once, at the first start).
+# GAP: G20q. DARLING's own recipe drops prompts over 512 tokens; we keep every prompt, as CP does.
+data_composition_from: runs/cp_small_lora_fallback/data_composition.json
+probe_prompts: 16
+probe_steps: [0, 25, 50]
+
+# ---- GRPO (G18: DARLING's own recipe, at our batch size and LoRA) ----
+prompts_per_step: 8
+g: 8
+micro_batch: 2             # GAP: our choice. CP's measured micro_batch 4 holds 4 x (about 150 + 512) tokens; a
+                           # baseline sequence is the prompt + up to 1024 response tokens, so 2 keeps the tokens
+                           # per backward pass at the measured level. Same gradient (TRL's dr_grpo and dapo
+                           # losses do not depend on it); try 4 only after a pilot shows the headroom
+max_steps: 1000            # G18: 5 x the CP budget (DARLING trains 10 epochs where CP trains 2)
+learning_rate: 1.0e-5      # owner decision: every training uses LoRA at lr 1e-5 (DARLING: full fine-tune, 1e-6)
+lr_scheduler_type: constant
+optim: adamw_torch_fused
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_epsilon: 1.0e-8
+weight_decay: 0.01
+max_grad_norm: 1.0
+beta: 0.001                # k3 KL to the initial model (TRL's form, as CP)
+epsilon: 0.2
+delta: 1.0e-12             # not used by the "center" advantage
+loss_type: dapo            # G18: DARLING's token-mean loss
+advantage: center          # G18: r - group mean, no std normalisation
+seed: 0
+
+# ---- sampling (the policy's own responses: G8, G18) ----
+resp_temperature: 1.0
+resp_top_p: 1.0            # GAP: G18 "its own recipe": DARLING's verl rollout top_p 1 (G18 names no top-p;
+                           # gaps/sources/darling_repo_verl_ppo_trainer.yaml). CP and DGRPO use 0.9 (G8)
+resp_max_tokens: 1024
+resp_thinking: false
+gen_batch_size: 32         # GAP: our choice. At most 32 sequences per generate call (64 per step: 2 calls)
+gen_kv_budget_gb: 8.0      # GAP: our choice. Smaller calls when the prompt is long (112 KiB of KV per token)
+
+# ---- reward ----
+T: -5.0                    # not in the DARLING reward; only used for the logged frac_rm_above_T
+tau: 1.0
+use_deviation: false       # DARLING's original formulation; the deviation variant is the second command above
+
+# ---- LoRA (owner decision) ----
+lora: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.0
+dtype: bfloat16            # frozen base in bf16; PEFT keeps the adapter weights in fp32
+bf16_mixed_precision: true
+gradient_checkpointing: true
+merge_at_end: false        # GAP: not in the paper. Review fix: the end-of-run merge is bf16 and rounds most of the LoRA update away; the queue merges exports in float32
+
+# ---- checkpoints and resume ----
+output_dir: runs/darling_small_lora
+save_steps: 1
+save_total_limit: 1
+resume: auto
+# G18: step 1000 (the full budget) and step 200 (the CP budget). GAP: the paper's appendix also evaluates DARLING
+# every 2 of its 10 epochs, so 400, 600 and 800 are exported too (about 280 MB each; adapter only).
+export_weights_steps: [200, 400, 600, 800, 1000]
+export_dtype: bfloat16
+rollout_every: 10
+rollout_prompts: 4

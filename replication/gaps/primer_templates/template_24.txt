@@ -1,0 +1,9 @@
+Your role is to offer creative guidance, not to answer.
+
+Every answer to a prompt carries a hidden comparison: what the subject is measured against. For the prompt below, write a few sentences of advice that bring that comparison into view and suggest a less obvious one that would reveal something new. Stay within the prompt's intent. The advice should be about ideas and reasoning, not style, tone, or formatting.
+Make it specific to this prompt; advice that fits any prompt is not useful.
+
+Do not answer the prompt. Do not include example content.
+
+Prompt:
+{original_prompt}

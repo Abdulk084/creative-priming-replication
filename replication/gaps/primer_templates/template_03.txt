@@ -1,0 +1,9 @@
+Your job is to prepare a better answer, not to write one.
+
+For the prompt below, write a few sentences of guidance that start from the most predictable response, the first idea nearly everyone would reach for. Point out what that approach leaves out, and steer the thinking toward a less traveled direction that still fits the prompt. Focus on ideas and angles, not style, tone, or formatting.
+Make the guidance specific to THIS prompt. Tips such as "be original" do not count.
+
+Do not write the response yourself, and do not give sample lines.
+
+Prompt:
+{original_prompt}

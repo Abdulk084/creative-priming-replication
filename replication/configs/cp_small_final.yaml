@@ -1,0 +1,114 @@
+# Creative Priming, FINAL recipe for this Mac (gaps/chosen_config.json "train_cp" + owner rules R1-R6).
+# Full fine-tune of Qwen3-1.7B with fp32 master weights and bf16 autocast. configs/cp_small.yaml is the older
+# pilot recipe and is kept unchanged. Run it through the restart wrapper:
+#   scripts/run_train_resumable.sh --config configs/cp_small_final.yaml
+# Servers (start them first):
+#   response model  mlx_lm.server --model mlx-community/Qwen3-1.7B-bf16 --port 8090
+#   primer judge    remote: Llama-3.3-70B-Instruct on OpenRouter, pinned to DeepInfra (owner decision 2026-12-22);
+#                   the key is read from judge_api_key_file at start (never printed). No local server needed.
+# If full fine-tuning does not fit even with iogpu.wired_limit_mb=40960, use configs/cp_small_lora_fallback.yaml
+# (owner order: full FT first; LoRA only as a reported deviation).
+
+# ---- models and servers ----
+policy_model: Qwen/Qwen3-1.7B
+response_url: http://127.0.0.1:8090/v1
+response_model: default_model
+response_max_retries: null # wait out response-server outages too (review fix), like the grader
+response_max_backoff: 600.0
+response_top_k: 0          # G20a: top-k off, sent explicitly (0 = off for mlx_lm.server; use -1 under vLLM)
+resp_min_p: 0.0            # G20a: min-p off, sent explicitly
+judge_url: https://openrouter.ai/api/v1
+judge_model: meta-llama/llama-3.3-70b-instruct
+# Owner decision 2026-12-22: one provider endpoint, fallbacks off. "deepinfra/turbo" is the endpoint tag of the only
+# DeepInfra endpoint OpenRouter lists for this model (fp8, standard tier); a full tag targets exactly that endpoint.
+# GAP: the paper ran this grader itself (the precision it served is not stated); this endpoint serves fp8 weights.
+judge_provider: deepinfra/turbo
+judge_api_key_file: ~/.config/openrouter/key   # one line, the raw key (or OPENROUTER_API_KEY=...), mode 600
+judge_name: meta-llama/llama-3.3-70b-instruct@deepinfra/turbo   # model AND endpoint: part of the R5 cache key
+judge_timeout: 900.0       # seconds per grader request; a timeout is retried (R3)
+judge_max_retries: null    # R3: wait out grader outages for as long as it takes
+judge_max_backoff: 600.0   # R3: at most 10 minutes between two tries
+judge_cache: true          # R5: judge_cache.jsonl in output_dir
+rm_model: Skywork/Skywork-Reward-V2-Llama-3.1-8B
+rm_dtype: bfloat16
+rm_batch_size: 8
+rm_unload: true            # G20d step 2: load the RM only to score, then free it
+rm_cache: true             # R5: rm_cache.jsonl in output_dir
+embed_model: Qwen/Qwen3-Embedding-0.6B
+response_concurrency: 32   # = scripts/run_response_server.sh decode concurrency (measured 528 tok/s; 64 ran out of memory)
+judge_concurrency: 16      # remote grader; measured 203 s per 64 calls at 16 vs ~490 s at 8, same cost
+
+# ---- data ----
+train_file: data/prepared/train_cp.jsonl
+discard_file: data/prepared/discard_ids.json   # R4: skipped at load, grows with grader refusals and minors flags
+minors_check: true         # owner rule: each prompt is classified by the grader before its step generates anything
+                           # (on by default; turning it off also needs allow_unchecked_prompts: true)
+judge_billing_check_every: 10   # every 10 steps: ledger vs the key's billed total (free GET /key) in reward_log
+reference_file: data/reference/qwen3-1.7b.jsonl
+primer_template_dir: gaps/primer_templates     # G11: 32-template pool, one draw per prompt visit
+primer_template_seed: 0
+probe_prompts: 16          # G17: two fixed groups of 8, held out of training
+probe_steps: [0, 25, 50]
+
+# ---- GRPO (G1-G6, G17) ----
+prompts_per_step: 8        # B
+g_cp: 8
+g_resp: 8
+micro_batch: 4             # measured: LoRA backward at 8 peaks ~38 GiB; 4 leaves room for the response server (same gradient)
+max_steps: 200
+learning_rate: 1.0e-6
+lr_scheduler_type: constant   # no warmup (warmup_steps 0 is fixed in train_cp.py)
+optim: adamw_torch_fused
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_epsilon: 1.0e-8
+weight_decay: 0.01
+max_grad_norm: 1.0
+beta: 0.001
+epsilon: 0.2
+delta: 1.0e-12             # G3: inside the square root, population variance (advantage delta, not TRL's)
+loss_type: dr_grpo
+advantage: paper           # TRL scale_rewards "none"; num_iterations 1 is fixed in train_cp.py
+seed: 0
+
+# ---- sampling (G7, G8, G10, G20a) ----
+primer_max_tokens: 512
+primer_temperature: 1.0
+primer_top_p: 0.9
+primer_min_p: 0.0          # top_k 0 is fixed in train_cp.py
+primer_thinking: false
+resp_temperature: 1.0
+resp_top_p: 0.9
+resp_max_tokens: 1024
+resp_thinking: false
+# GAP: temperature 0 on a shared, batched remote endpoint is greedy but not bit-repeatable (batching and fp8
+# kernels change the arithmetic), so the same request can get a slightly different grade later; the R5 cache
+# makes a resumed run reuse the first answer.
+judge_temperature: 0.0
+judge_max_tokens: 4096
+judge_retries: 2           # G10: unparseable answers are asked again twice ...
+judge_retry_temperature: 0.7
+judge_failure_mode: zero   # ... then J_CP = 0. Pilot fallback: "mask" if the failure rate stays above ~2%
+
+# ---- reward ----
+T: -5.0
+tau: 1.0
+use_deviation: true
+
+# ---- model and memory (G6, G20d) ----
+lora: false
+dtype: float32             # fp32 master weights and Adam states
+bf16_mixed_precision: true # bf16 autocast for compute
+gradient_checkpointing: true
+ref_dtype: bfloat16        # G20d step 1: frozen KL reference in bf16
+freeze_embeddings: false   # G20d step 3: set true only if the 2-step pilot still runs out of memory
+
+# ---- checkpoints and resume (R1, G20k) ----
+output_dir: runs/cp_small_final
+save_steps: 1              # R1: at most one step is lost
+save_total_limit: 1        # keep only the newest full checkpoint (written fully before the old one goes)
+resume: auto
+export_weights_steps: [100, 175, 200]   # bf16 weights-only copies for eval
+export_dtype: bfloat16
+rollout_every: 10
+rollout_prompts: 4

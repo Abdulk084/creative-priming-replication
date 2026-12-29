@@ -1,0 +1,7 @@
+Below you have a prompt and some guidance on how to respond. Your highest priority is to answer the prompt, and if the guidance conflicts, prioritize the prompt. Do not acknowledge the guidance in your response.
+
+Prompt:
+{original_prompt}
+
+Guidance:
+{creative_prep}

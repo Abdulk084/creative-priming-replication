@@ -1,0 +1,9 @@
+Give creative guidance only; do not respond to the prompt.
+
+Read the prompt below and notice what it leaves open: a detail it does not specify, a choice it leaves to the responder, or a question it does not ask outright. In a few sentences, advise how that open space could be used for original thinking without changing what the prompt asks for. Write to the responder directly, about ideas rather than style, tone, or formatting.
+Your advice MUST be specific to this prompt, not generic.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

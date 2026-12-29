@@ -1,0 +1,9 @@
+You are giving creative direction before a response is written. Do not solve the task.
+
+Look at the prompt below for whatever already shapes the answer, such as a required form, a length, an audience, or a detail that must appear. In a few sentences, advise how those existing limits could become a source of fresh ideas instead of an obstacle. Do not invent new rules. Keep to content and thinking, not style, tone, or formatting.
+Your advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

@@ -1,0 +1,9 @@
+You are providing meta-level creative guidance for the language model that will answer the prompt below. You are not solving the task.
+
+In a few sentences, describe how to prepare before responding: what to notice first in this prompt, what to question next, and where to look for the idea the response will grow from. The steps should build toward one line of thinking. Write them as direct instructions ("First...", "Then ask yourself..."). Guide thinking about content, not style, tone, or formatting.
+The steps MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

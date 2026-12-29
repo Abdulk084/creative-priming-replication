@@ -1,0 +1,2 @@
+generic_ok direct 0.125 cp_trained 0.014 | per-item d -0.111 sign 1+/9-/8 p=0.0215
+coherent   direct 0.486 cp_trained 0.160 | per-item d -0.326 sign 0+/16-/2 p=0.0000

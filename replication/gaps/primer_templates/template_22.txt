@@ -1,0 +1,9 @@
+You are giving meta-level creative guidance, not completing the task.
+
+For the prompt below, write a few sentences that commit to a single, non-obvious insight a strong response could be built around. Explain why it fits this prompt and where it leads, so it can be developed in depth rather than covering many ideas thinly. Keep to substance, not style, tone, or formatting.
+It MUST be specific to this prompt. Write the guidance itself, not a description of what good guidance would say.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

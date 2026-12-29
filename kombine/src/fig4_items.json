@@ -1,0 +1,154 @@
+[
+ {
+  "id": "000",
+  "u": "Photosynthesis",
+  "v": "Bread",
+  "domain_u": "biology",
+  "domain_v": "food",
+  "prompt_leak": false
+ },
+ {
+  "id": "001",
+  "u": "The blue whale",
+  "v": "The mattress",
+  "domain_u": "biology",
+  "domain_v": "everyday",
+  "prompt_leak": false
+ },
+ {
+  "id": "002",
+  "u": "Vaccines",
+  "v": "Ethics",
+  "domain_u": "medicine",
+  "domain_v": "philosophy",
+  "prompt_leak": false
+ },
+ {
+  "id": "003",
+  "u": "Inflation",
+  "v": "The Constitution",
+  "domain_u": "economics",
+  "domain_v": "politics",
+  "prompt_leak": false
+ },
+ {
+  "id": "004",
+  "u": "Mount Everest",
+  "v": "The light bulb",
+  "domain_u": "geography",
+  "domain_v": "technology",
+  "prompt_leak": false
+ },
+ {
+  "id": "005",
+  "u": "The steam engine",
+  "v": "Buddhism",
+  "domain_u": "technology",
+  "domain_v": "religion",
+  "prompt_leak": false
+ },
+ {
+  "id": "006",
+  "u": "The Ten Commandments",
+  "v": "Free will",
+  "domain_u": "religion",
+  "domain_v": "philosophy",
+  "prompt_leak": false
+ },
+ {
+  "id": "007",
+  "u": "X-rays",
+  "v": "Nuclear fission",
+  "domain_u": "medicine",
+  "domain_v": "science",
+  "prompt_leak": false
+ },
+ {
+  "id": "008",
+  "u": "The Roman Empire",
+  "v": "Crystals",
+  "domain_u": "history",
+  "domain_v": "nature",
+  "prompt_leak": false
+ },
+ {
+  "id": "009",
+  "u": "Opera",
+  "v": "Documentary film",
+  "domain_u": "music",
+  "domain_v": "film",
+  "prompt_leak": false
+ },
+ {
+  "id": "010",
+  "u": "Rice",
+  "v": "Radio",
+  "domain_u": "food",
+  "domain_v": "technology",
+  "prompt_leak": false
+ },
+ {
+  "id": "011",
+  "u": "The immune system",
+  "v": "Black holes",
+  "domain_u": "biology",
+  "domain_v": "cosmos",
+  "prompt_leak": false
+ },
+ {
+  "id": "012",
+  "u": "The blues",
+  "v": "The lock and key",
+  "domain_u": "music",
+  "domain_v": "everyday",
+  "prompt_leak": false
+ },
+ {
+  "id": "013",
+  "u": "The social contract",
+  "v": "Prayer",
+  "domain_u": "philosophy",
+  "domain_v": "religion",
+  "prompt_leak": false
+ },
+ {
+  "id": "014",
+  "u": "Networks",
+  "v": "Salt",
+  "domain_u": "ideas",
+  "domain_v": "food",
+  "prompt_leak": false
+ },
+ {
+  "id": "015",
+  "u": "Language",
+  "v": "The French Revolution",
+  "domain_u": "ideas",
+  "domain_v": "history",
+  "prompt_leak": false
+ },
+ {
+  "id": "016",
+  "u": "Justice",
+  "v": "Electricity",
+  "domain_u": "philosophy",
+  "domain_v": "science",
+  "prompt_leak": false
+ },
+ {
+  "id": "017",
+  "u": "Don Quixote",
+  "v": "Pi",
+  "domain_u": "literature",
+  "domain_v": "mathematics",
+  "prompt_leak": false
+ },
+ {
+  "id": "018",
+  "u": "Democracy",
+  "v": "Banking",
+  "domain_u": "philosophy",
+  "domain_v": "economics",
+  "prompt_leak": true
+ }
+]

@@ -1,0 +1,9 @@
+You are writing a creative primer: short guidance that shapes how someone thinks before they respond. You are not responding yourself.
+
+Find the central tension in the prompt below, such as two goals pulling against each other or a question with no easy resolution. In a few sentences, advise how exploring that tension could lead to a richer, more original answer. Address ideas and reasoning only, not style, tone, or formatting.
+The advice must grow out of this specific prompt and must not be generic.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

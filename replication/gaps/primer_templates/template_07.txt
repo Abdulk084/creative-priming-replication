@@ -1,0 +1,9 @@
+You provide guidance on how to approach a task. You never complete the task.
+
+Think about who would send the prompt below and who the answer is really for. In a few sentences, tell the model that will respond what this reader probably already knows, and which ideas would be genuinely new and useful to them. Speak to that model as "you". Shape the substance of the response, not its style, tone, or formatting.
+Your advice MUST be specific to this prompt and its likely reader.
+
+Do not answer the prompt, and do not include example content.
+
+Prompt:
+{original_prompt}

@@ -1,0 +1,105 @@
+{
+  "method": "primer",
+  "run_dir": "runs/eval/cp_untrained",
+  "reference_run": "runs/eval/direct",
+  "n_prompts": 100,
+  "metrics": {
+    "quality": {
+      "mean": 79.59698350694444,
+      "ci95": 2.20038480603683,
+      "n": 100
+    },
+    "deviation": {
+      "mean": 0.1278692680895837,
+      "ci95": 0.01231266266531197,
+      "n": 100
+    },
+    "diversity": {
+      "mean": 0.19328911017481992,
+      "ci95": 0.016811896632181605,
+      "n": 100
+    },
+    "vendi": {
+      "mean": 3.1450743700175376,
+      "ci95": 0.27934838037367327,
+      "n": 100
+    },
+    "distinct": {
+      "mean": 28.07,
+      "ci95": 3.1130562075091275,
+      "n": 100
+    },
+    "filtered_vendi": {
+      "mean": 1.4140562255462203,
+      "ci95": 0.328264841235702,
+      "n": 100
+    },
+    "n_creative": {
+      "mean": 7.31,
+      "ci95": 2.5425413323418495,
+      "n": 100
+    },
+    "auc_dev_vendi": {
+      "mean": 0.6040863775967478,
+      "ci95": 0.09492810987543382,
+      "n": 100
+    },
+    "auc_qual_vendi": {
+      "mean": 155.17419869561405,
+      "ci95": 32.865166046446966,
+      "n": 100
+    },
+    "vus_vendi": {
+      "mean": 65.01257154592518,
+      "ci95": 9.865310760254868,
+      "n": 100
+    },
+    "filtered_distinct": {
+      "mean": 5.36,
+      "ci95": 1.8145352986092582,
+      "n": 100
+    },
+    "auc_dev_distinct": {
+      "mean": 3.0713,
+      "ci95": 0.5568196449978352,
+      "n": 100
+    },
+    "auc_qual_distinct": {
+      "mean": 611.08,
+      "ci95": 185.90547724701932,
+      "n": 100
+    },
+    "vus_distinct": {
+      "mean": 349.23192500000005,
+      "ci95": 56.470363456636576,
+      "n": 100
+    },
+    "quality_threshold": {
+      "mean": 74.91530598958333,
+      "ci95": 2.2946908043933743,
+      "n": 100
+    },
+    "judge_failures": {
+      "mean": 0.0,
+      "ci95": 0.0,
+      "n": 100
+    }
+  },
+  "judge_failures": {
+    "mode": "zero",
+    "responses_failed": 0,
+    "responses_total": 6400,
+    "reference_responses_failed": 0,
+    "quality_mean_failures_left_out": 79.59698350694444
+  },
+  "judge_cost": {
+    "usd_total": 7.23887524,
+    "n_paid_answers": 6456,
+    "providers": {
+      "DeepInfra": 6456
+    },
+    "n_unexpected_provider": 0,
+    "model": "qwen/qwen3-235b-a22b-2507",
+    "provider_pin": "deepinfra/fp8"
+  }
+}

@@ -1,0 +1,47 @@
+# Creative Priming, the paper's recipe (Qwen3-8B, full fine-tune, 256 prompts per step) for rented GPUs.
+# Servers (vLLM, OpenAI API): response model Qwen/Qwen3-8B, primer judge meta-llama/Llama-3.3-70B-Instruct.
+# For vLLM pass native n and use enough concurrency to fill the batch.
+# Launch: accelerate launch --config_file <DeepSpeed ZeRO-3 or FSDP config> scripts/train_cp.py --config configs/cp_paper.yaml
+# (an 8B full fine-tune with fp32 master weights and AdamW does not fit one GPU unsharded).
+policy_model: Qwen/Qwen3-8B
+response_url: http://RESPONSE_HOST:8000/v1
+response_model: Qwen/Qwen3-8B
+response_native_n: true
+response_top_k: -1  # vLLM would otherwise apply Qwen3's generation_config top_k=20 (paper: temperature + top-p only)
+judge_url: http://JUDGE_HOST:8001/v1
+judge_model: meta-llama/Llama-3.3-70B-Instruct
+response_concurrency: 256
+judge_concurrency: 128
+rm_model: Skywork/Skywork-Reward-V2-Llama-3.1-8B
+rm_batch_size: 32
+embed_model: Qwen/Qwen3-Embedding-0.6B
+prompts_per_step: 256
+g_cp: 8
+g_resp: 8
+micro_batch: 16
+learning_rate: 1.0e-6
+epochs: 2.0
+beta: 0.04
+epsilon: 0.2
+delta: 1.0e-4
+loss_type: dr_grpo
+advantage: paper
+primer_max_tokens: 512
+primer_temperature: 1.0
+primer_top_p: 0.9
+resp_temperature: 1.0
+resp_top_p: 0.9
+resp_max_tokens: 1024
+T: -5.0
+tau: 1.0
+use_deviation: true
+lora: false
+dtype: float32  # fp32 master weights: a 1e-6 AdamW step is lost in bf16 weights; compute stays bf16 below
+bf16_mixed_precision: true
+use_vllm: true
+vllm_mode: colocate  # the policy's own vLLM engine; never point a "server" mode policy engine at RESPONSE_HOST
+vllm_is_correction: false  # TRL's IS correction would need top_k > 0 with top-p 0.9 (GRPOConfig refuses otherwise)
+reference_file: data/reference/qwen3-8b.jsonl
+output_dir: runs/cp_paper
+save_steps: 20
+rm_offload: false

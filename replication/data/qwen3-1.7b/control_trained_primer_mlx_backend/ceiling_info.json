@@ -1,0 +1,27 @@
+{
+  "primers_file": "runs/ceiling_haiku/control_cpdev_mlx/primers.jsonl",
+  "primer_source": {
+    "what": "backend control: cp_dev_s200's saved primers (answered on Lambda by vLLM) re-answered on the Mac by mlx_lm, same frozen Qwen3-1.7B and eval settings",
+    "source": "runs/eval/cp_dev_s200/generations.jsonl",
+    "ids": [
+      "curated-3",
+      "curated-9",
+      "curated-15",
+      "curated-21",
+      "curated-27",
+      "curated-33",
+      "curated-39",
+      "curated-45",
+      "curated-51",
+      "curated-57",
+      "curated-63",
+      "curated-69",
+      "curated-75",
+      "curated-81",
+      "curated-87",
+      "curated-93",
+      "curated-99"
+    ]
+  },
+  "note": "primers read from a file (ceiling check, not in the paper); primer_* settings in eval_args.json unused"
+}

@@ -1,0 +1,9 @@
+Act as a creative guide. You are shaping the thinking behind a response, not writing it.
+
+For the prompt below, write a few sentences of advice that ask what the subject is for: what purpose it serves or what need it answers. Suggest how that question could lead to ideas a surface treatment would miss, while respecting what the prompt asks. Use direct address ("you") or plain imperatives, and leave style, tone, and formatting aside.
+The advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

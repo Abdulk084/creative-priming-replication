@@ -1,0 +1,17 @@
+{
+  "primers_file": "runs/ceiling_haiku/plan/primers.jsonl",
+  "primer_source": {
+    "model": "claude-haiku-5-5",
+    "system_prompt": "You are a helpful assistant.",
+    "effort": "low",
+    "n": 64,
+    "arm": "plan",
+    "set_chunk": 16,
+    "n_prompts": 100,
+    "cli_flags": "--tools '' --setting-sources local",
+    "pool": 96,
+    "plan_chunk": 48,
+    "note": "full run 14:03 (98 prompts) + 2 pilot prompts copied in + curated-95 redone 14:36 (its first expansion kept the wrong count)"
+  },
+  "note": "primers read from a file (ceiling check, not in the paper); primer_* settings in eval_args.json unused"
+}

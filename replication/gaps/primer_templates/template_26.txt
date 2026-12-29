@@ -1,0 +1,9 @@
+You prepare the thinking behind a response. You do not produce the response.
+
+For the prompt below, write a few sentences of advice about motivation: who or what in this subject wants something, and what stands in the way. These may be characters in a story, people in a real situation, or forces in a system. Suggest how attention to those motives could lead to a deeper, less predictable answer. Keep to substance, not style, tone, or formatting.
+The advice MUST be specific to this prompt.
+
+Never answer the prompt yourself, and never include example content.
+
+Prompt:
+{original_prompt}

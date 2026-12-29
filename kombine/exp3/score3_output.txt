@@ -1,0 +1,41 @@
+=== EXP 3: direct vs cp_trained (full CP package, R15). PROPOSAL.md 02aaedd + A1 + N1 ===
+items: 18
+
+=== PRECONDITIONS ===
+  direct      rows= 144 parsed= 143 truncated=  0 (0.0% PASS <=5%) primer_failed=0 parse_errors={'no_valid_triples': 1}
+  cp_trained  rows= 144 parsed= 140 truncated=  0 (0.0% PASS <=5%) primer_failed=0 parse_errors={'no_valid_triples': 1, 'json_decode_error': 2, 'missing_key:structure': 1}
+  min-parsed rule (>= 6 per cell for E2; excludes the item, R2 fallback): all items eligible
+  judge failures (never succeeded): none
+
+=== E2 ORIGINALITY: M3 dispersion of 8-word generic-space prefixes, cp_trained - direct, equal-n ===
+  sign 18+/0-/0 ties (n=18)  mean=+0.2435  one-sided p=0.0000  rule: prereg: >= 13/18  -> E2 PASS: True
+  full-text M3 (reported): sign 18+/0-/0  mean=+0.2023  p=0.0000
+  length (Amendment 9, full text): sign 18+/0-  median ratio 1.456  flag MET
+  generic spaces under 8 words: direct 1/143, cp_trained 17/140
+
+=== E1 VALIDITY (ITT, primary) ===
+  mean d=-0.0764  sign 0+/6-/12 ties (n=18)  sign-flip p(two-sided)=0.0312
+  90% item bootstrap [-0.139, -0.028] | Jeffreys-smoothed [-0.118, -0.014]  -> NI (both lower > -0.1): False
+  rates: direct 0.083, cp_trained 0.007; incomplete panels left out: none
+  sensitivity, paired t 90%: [-0.140, -0.013]; nonparametric within-cell (descriptive) [-0.111, -0.042]; boundary cells (0/8 or 8/8) {'direct': 12, 'cp_trained': 17}
+  sensitivity, incomplete panel = NOT VALID:
+  mean d=-0.0764  sign 0+/6-/12 ties (n=18)  sign-flip p(two-sided)=0.0312
+  90% item bootstrap [-0.139, -0.028] | Jeffreys-smoothed [-0.118, -0.014]  -> NI (both lower > -0.1): False
+  rates: direct 0.083, cp_trained 0.007; incomplete panels left out: none
+  sensitivity, parsed-only (R5):
+  mean d=-0.0764  sign 0+/6-/12 ties (n=18)  sign-flip p(two-sided)=0.0312
+  90% item bootstrap [-0.139, -0.028] | Jeffreys-smoothed [-0.119, -0.013]  -> NI (both lower > -0.1): False
+  rates: direct 0.084, cp_trained 0.007; incomplete panels left out: none
+  length LPM (R10): arm coef -0.0791, 90% item-cluster CI [-0.149, -0.027], n=283
+  length label: none
+
+=== VERDICT: TRADE-OFF: higher 8-word prefix dispersion; validity harm detected (beyond the 10-point margin)
+
+=== DESCRIPTIVES (no verdict) ===
+  claude-haiku-4-5   VALID(own G and V): direct 0.350, cp_trained 0.121 | mean d -0.2272 sign (2, 11, 5) p=0.00146484375
+  claude-sonnet-5-5  VALID(own G and V): direct 0.091, cp_trained 0.021 | mean d -0.0694 sign (2, 4, 12) p=0.21875
+  claude-opus-5-5    VALID(own G and V): direct 0.070, cp_trained 0.000 | mean d -0.0694 sign (0, 5, 13) p=0.0625
+  coinages (R4): direct 0/143, cp_trained 5/140
+  VALID among exact cyborg copies vs non-copies: direct: copies 2/12, non-copies 10/131; cp_trained: copies 0/4, non-copies 1/136
+
+Scope: one 1.7B model, the 18 Fig 4 items (no item generalisation), an all-Claude panel (not the paper's), the full CP package (no attribution to the primer text or to training). Never 'better blends'.

@@ -1,0 +1,38 @@
+# Creative Priming, small recipe for this Mac (RECIPE.md section 4). Same algorithm and reward as the paper;
+# smaller policy/response model, LoRA, 8 prompts per step. Servers:
+#   response model  mlx_lm.server --model mlx-community/Qwen3-1.7B-bf16 --port 8090
+#   primer judge    mlx_lm.server --model mlx-community/Meta-Llama-3.1-8B-Instruct-4bit --port 8091
+policy_model: Qwen/Qwen3-1.7B
+response_url: http://127.0.0.1:8090/v1
+judge_url: http://127.0.0.1:8091/v1
+rm_model: Skywork/Skywork-Reward-V2-Llama-3.1-8B
+embed_model: Qwen/Qwen3-Embedding-0.6B
+prompts_per_step: 8
+g_cp: 8
+g_resp: 8
+micro_batch: 8
+learning_rate: 1.0e-6
+epochs: 2.0
+beta: 0.04
+epsilon: 0.2
+delta: 1.0e-4
+loss_type: dr_grpo
+advantage: paper
+primer_max_tokens: 512
+primer_temperature: 1.0
+primer_top_p: 0.9
+resp_temperature: 1.0
+resp_top_p: 0.9
+resp_max_tokens: 1024
+T: -5.0
+tau: 1.0
+use_deviation: true
+lora: true
+lora_r: 16
+lora_alpha: 32
+reference_file: data/reference/qwen3-1.7b.jsonl
+output_dir: runs/cp_small
+save_steps: 25
+rollout_every: 10
+response_concurrency: 16  # = the response server's --decode-concurrency (memory: see cp/servers.py)
+judge_concurrency: 8      # = the judge server's --decode-concurrency

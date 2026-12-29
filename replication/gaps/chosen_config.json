@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "paper": "Creative Priming, Albalak et al., arXiv 2611.11740",
+    "record": "gaps/GAPS.md",
+    "date": "2026-12-22",
+    "note": "Keys under train_cp, make_reference and eval_noveltybench are existing argument names. Everything the current code cannot express is in not_yet_supported."
+  },
+  "train_cp": {
+    "policy_model": "Qwen/Qwen3-1.7B",
+    "rm_model": "Skywork/Skywork-Reward-V2-Llama-3.1-8B",
+    "rm_dtype": "bfloat16",
+    "rm_offload": true,
+    "embed_model": "Qwen/Qwen3-Embedding-0.6B",
+    "prompts_per_step": 8,
+    "g_cp": 8,
+    "g_resp": 8,
+    "micro_batch": 8,
+    "learning_rate": 1e-06,
+    "max_steps": 200,
+    "beta": 0.001,
+    "epsilon": 0.2,
+    "delta": 1e-12,
+    "loss_type": "dr_grpo",
+    "advantage": "paper",
+    "lr_scheduler_type": "constant",
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "seed": 0,
+    "primer_max_tokens": 512,
+    "primer_temperature": 1.0,
+    "primer_top_p": 0.9,
+    "primer_thinking": false,
+    "resp_temperature": 1.0,
+    "resp_top_p": 0.9,
+    "resp_max_tokens": 1024,
+    "resp_thinking": false,
+    "judge_temperature": 0.0,
+    "judge_max_tokens": 4096,
+    "T": -5.0,
+    "tau": 1.0,
+    "use_deviation": true,
+    "lora": false,
+    "dtype": "float32",
+    "bf16_mixed_precision": true,
+    "gradient_checkpointing": true,
+    "save_steps": 10
+  },
+  "train_cp_fixed_in_code_or_trl_default": {
+    "num_iterations": 1,
+    "steps_per_generation": "= gradient_accumulation_steps (8 with the settings above)",
+    "warmup_steps": 0,
+    "scale_rewards": "none (from advantage=paper)",
+    "importance_sampling_level": "token",
+    "top_k": 0,
+    "dataloader_drop_last": true,
+    "shuffle_dataset": true,
+    "sync_ref_model": false,
+    "use_bias_correction_kl": true,
+    "mask_truncated_completions": false,
+    "optim": "adamw_torch_fused (betas 0.9/0.999, eps 1e-8); check it runs on MPS",
+    "GRPOConfig.delta": null
+  },
+  "train_cp_lora_fallback": {
+    "use_if": "G20d steps 1-3 still exceed memory in the 2-step pilot",
+    "lora": true,
+    "lora_r": 64,
+    "lora_alpha": 128,
+    "lora_dropout": 0.0,
+    "learning_rate": 1e-05,
+    "dtype": "bfloat16",
+    "bf16_mixed_precision": true,
+    "merge_at_end": true,
+    "note": "adapter weights must be fp32 (PEFT autocast_adapter_dtype default); report LoRA as a deviation",
+    "owner_decision_2026_12_22": "Owner allows both: raising Metal's wired-memory limit and LoRA. Order: (1) full fine-tune within the default limit; (2) if the 2-step pilot does not fit, the owner runs `sudo sysctl iogpu.wired_limit_mb=40960` (needs their password; resets on reboot) and full FT is retried; (3) only if it still does not fit, use this LoRA setup and report it as a deviation."
+  },
+  "make_reference": {
+    "n": 8,
+    "temperature": 1.0,
+    "top_p": 0.9,
+    "max_tokens": 1024,
+    "thinking": false
+  },
+  "eval_noveltybench": {
+    "common": {
+      "n": 64,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "max_tokens": 4096,
+      "thinking": "on",
+      "response_top_k": "-1 under vLLM; leave unset under MLX (defaults to off)",
+      "judge_temperature": 0.0,
+      "judge_max_tokens": 4096,
+      "judge_retries": 2,
+      "judge_retry_temperature": 0.7,
+      "embed_model": "jinaai/jina-embeddings-v5-text-small",
+      "no_sweeps": false
+    },
+    "primer_method_extra": {
+      "method": "primer",
+      "primer_temperature": 1.0,
+      "primer_top_p": 1.0,
+      "primer_max_tokens": 512,
+      "primer_thinking": "off",
+      "template": "template_01 (published) only"
+    },
+    "checkpoints_to_eval": [
+      "export step 200 (main)",
+      "export step 175 (nearest paper update count)",
+      "export step 100"
+    ],
+    "api_transfer": {
+      "temperature": 1.0,
+      "max_tokens": 4096,
+      "reasoning": "provider default"
+    }
+  },
+  "baselines": {
+    "dgrpo": {
+      "same_as": "train_cp settings above",
+      "trained_model": "the response model (full FT)",
+      "g": 8,
+      "prompts_per_step": 8,
+      "learning_rate": 1e-06,
+      "beta": 0.001,
+      "delta": 1e-12,
+      "temperature": 1.0,
+      "top_p": 0.9,
+      "max_tokens": 1024,
+      "thinking": false,
+      "T": -5.0,
+      "tau": 1.0,
+      "max_steps": 200,
+      "reference_responses": "cached per prompt (G9)"
+    },
+    "darling": {
+      "g": 8,
+      "prompts_per_step": 8,
+      "learning_rate": 1e-06,
+      "beta": 0.001,
+      "kl_estimator": "k3",
+      "loss_type": "dapo",
+      "advantage": "r - group mean, no std normalisation",
+      "temperature": 1.0,
+      "max_tokens": 1024,
+      "num_iterations": 1,
+      "reward": "raw Skywork score (negatives kept) x partition diversity",
+      "partition_threshold": 0.32,
+      "partition": "all-pairs union-find",
+      "classifier_max_tokens_per_response": 1022,
+      "diversity_floor": 0.1,
+      "max_steps": 1000,
+      "also_eval_step": 200
+    }
+  },
+  "pilot_rules": [
+    {
+      "gap": "G17",
+      "rule": "Fixed 16-prompt probe set (two fixed groups of 8, removed from training). Score 8 primers per probe prompt at steps 0, 25, 50 with the training reward. Move to lr 2e-6 only if the paired per-prompt change in mean reward AND in fraction of responses with q > T are both within 2 standard errors (sd/sqrt(16)) by step 50, and TRL's per-token kl < 1e-3."
+    },
+    {
+      "gap": "G10",
+      "rule": "If the post-retry primer-judge failure rate stays above about 2%, switch failed primers from J_CP = 0 to masked (A = 0, excluded from group mean/std); record as a deviation."
+    },
+    {
+      "gap": "G3",
+      "rule": "Check reward_group_std in reward_log.jsonl; if any group std is below 1e-6, revisit delta."
+    },
+    {
+      "gap": "G20d",
+      "rule": "2-step pilot; measure peak memory after each saving step in order: bf16 ref, RM unload, freeze tied embedding (or beta 0), then LoRA fallback."
+    },
+    {
+      "gap": "G20k",
+      "rule": "Need at least 55 GB free disk at launch; run CP, DGRPO, DARLING one after another and clear each run's full checkpoint after its exports exist."
+    }
+  ],
+  "not_yet_supported": [
+    {
+      "name": "judge_retries",
+      "where": "train_cp.py / CPRewardConfig",
+      "value": 2,
+      "gap": "G10"
+    },
+    {
+      "name": "judge_retry_temperature",
+      "where": "train_cp.py / CPRewardConfig",
+      "value": 0.7,
+      "gap": "G10"
+    },
+    {
+      "name": "judge_failure_mode",
+      "where": "train_cp.py / CPRewardConfig",
+      "value": "zero",
+      "options": [
+        "zero",
+        "mask"
+      ],
+      "gap": "G10",
+      "note": "mask is the pilot fallback"
+    },
+    {
+      "name": "log judge failure rate before and after retries",
+      "where": "reward_log.jsonl",
+      "gap": "G10"
+    },
+    {
+      "name": "primer_template_dir",
+      "where": "train_cp.py / cp/templates.py",
+      "value": "gaps/primer_templates",
+      "gap": "G11"
+    },
+    {
+      "name": "primer_template_seed",
+      "where": "train_cp.py",
+      "value": 0,
+      "gap": "G11",
+      "note": "one uniform draw per prompt visit, shared by the prompt's 8 primers; eval stays on template_01"
+    },
+    {
+      "name": "probe_prompts",
+      "where": "train_cp.py",
+      "value": 16,
+      "gap": "G17",
+      "note": "held out from training, two fixed groups of 8"
+    },
+    {
+      "name": "probe_steps",
+      "where": "train_cp.py",
+      "value": [
+        0,
+        25,
+        50
+      ],
+      "gap": "G17"
+    },
+    {
+      "name": "ref_dtype",
+      "where": "train_cp.py (TRL ref model)",
+      "value": "bfloat16",
+      "gap": "G20d",
+      "note": "TRL builds the ref in the policy's fp32 dtype by default"
+    },
+    {
+      "name": "rm_unload",
+      "where": "train_cp.py / OffloadedScorer",
+      "value": true,
+      "gap": "G20d",
+      "note": "load the RM only to score, then free it"
+    },
+    {
+      "name": "freeze_embeddings",
+      "where": "train_cp.py",
+      "value": false,
+      "gap": "G20d",
+      "note": "set True only if memory requires (tied embedding/lm_head, 311M params)"
+    },
+    {
+      "name": "save_total_limit",
+      "where": "train_cp.py -> GRPOConfig",
+      "value": 1,
+      "gap": "G20k"
+    },
+    {
+      "name": "resume_from_checkpoint",
+      "where": "train_cp.py -> trainer.train()",
+      "value": "latest",
+      "gap": "G20k",
+      "note": "dedupe reward_log.jsonl by step after resume"
+    },
+    {
+      "name": "export_weights_steps",
+      "where": "train_cp.py (callback)",
+      "value": [
+        100,
+        175,
+        200
+      ],
+      "dtype": "bfloat16",
+      "gap": "G20k",
+      "note": "weights only, for eval"
+    },
+    {
+      "name": "resp_top_k",
+      "where": "train_cp.py response client and ReferenceStore; make_reference.py",
+      "value": "-1 (vLLM) / 0 (MLX)",
+      "gap": "G20a",
+      "note": "today nothing is sent; fine on MLX, wrong on vLLM"
+    },
+    {
+      "name": "resp_min_p",
+      "where": "train_cp.py response client",
+      "value": 0.0,
+      "gap": "G20a"
+    },
+    {
+      "name": "log zero-variance group fraction",
+      "where": "reward_log.jsonl",
+      "gap": "G20l"
+    },
+    {
+      "name": "log primer-input token length",
+      "where": "reward_log.jsonl",
+      "gap": "G20q"
+    },
+    {
+      "name": "assert GRPOConfig.delta is None",
+      "where": "train_cp.py startup",
+      "gap": "G20p"
+    },
+    {
+      "name": "judge_failure_quality",
+      "where": "eval_noveltybench.py",
+      "value": 0,
+      "gap": "G20h",
+      "note": "still-failing judgments score 0 in the method mean and the reference threshold; also report the mean with failures left out"
+    },
+    {
+      "name": "train/eval overlap check",
+      "where": "scripts/prep_data.py",
+      "value": "exact match or embedding cos > 0.95 vs the 100 NoveltyBench prompts, drop and report count",
+      "gap": "G20m"
+    },
+    {
+      "name": "DGRPO training script",
+      "where": "scripts/",
+      "gap": "G18",
+      "note": "cp/rewards.py dgrpo_rewards exists; no trainer entry point"
+    },
+    {
+      "name": "DARLING training script",
+      "where": "scripts/",
+      "gap": "G18/G20i",
+      "note": "cp/rewards.py darling_rewards exists; log negative-score fraction per step"
+    }
+  ]
+}

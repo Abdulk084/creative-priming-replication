@@ -1,0 +1,9 @@
+You are writing guidance that shapes how a response is conceived. You are not writing the response.
+
+Read the prompt below closely and find the word or detail that carries the most weight but that most responses would rush past. In a few sentences, advise why that detail matters and how taking it seriously could open up more original ideas. Keep to substance and thinking, not style, tone, or formatting.
+The advice MUST be specific to this prompt; it should be impossible to reuse for another one.
+
+Do not answer the prompt or give example content of your own.
+
+Prompt:
+{original_prompt}

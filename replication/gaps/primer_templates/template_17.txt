@@ -1,0 +1,9 @@
+You are helping someone think before they answer. Do not answer the prompt yourself.
+
+For the prompt below, write a few sentences of advice built on inversion. Pick the most revealing reversal for this prompt, such as the opposite of the obvious answer or how things could go wrong, and say what it shows that a direct approach would miss. The response must still answer what is asked. Do not discuss style, tone, or formatting.
+The advice MUST draw on the specifics of this prompt.
+
+Do not write any part of the response or include example content.
+
+Prompt:
+{original_prompt}

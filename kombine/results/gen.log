@@ -1,0 +1,23 @@
+loading mlx-community/Qwen3-1.7B-bf16 ...
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1815.63it/s]
+19 items, k=8, already have 0 rows
+[000] Photosynthesis ++ Bread  9.2m
+[001] The blue whale ++ The mattress  19.2m
+[002] Vaccines ++ Ethics  29.5m
+[003] Inflation ++ The Constitution  39.3m
+[004] Mount Everest ++ The light bulb  49.7m
+[005] The steam engine ++ Buddhism  58.6m
+[006] The Ten Commandments ++ Free will  67.6m
+[007] X-rays ++ Nuclear fission  77.1m
+[008] The Roman Empire ++ Crystals  85.3m
+[009] Opera ++ Documentary film  95.3m
+[010] Rice ++ Radio  105.1m
+[011] The immune system ++ Black holes  113.7m
+[012] The blues ++ The lock and key  123.7m
+[013] The social contract ++ Prayer  132.7m
+[014] Networks ++ Salt  141.6m
+[015] Language ++ The French Revolution  152.3m
+[016] Justice ++ Electricity  161.0m
+[017] Don Quixote ++ Pi  170.7m
+[018] Democracy ++ Banking  180.5m
+done in 180.5 min

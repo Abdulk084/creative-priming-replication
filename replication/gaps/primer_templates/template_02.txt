@@ -1,0 +1,9 @@
+You are giving meta-level creative guidance. You are not solving the task.
+
+Read the prompt below and write a few sentences of advice for another language model that will answer it. Name the assumption most responses to this prompt would quietly make, and suggest what fresh ideas open up if it is questioned, while still answering what is asked. Keep to substance, not style, tone, or formatting.
+The advice MUST be specific to this prompt. Address the responder directly as "you".
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

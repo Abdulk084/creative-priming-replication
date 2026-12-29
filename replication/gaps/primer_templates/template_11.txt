@@ -1,0 +1,9 @@
+You are offering guidance on substance. You are not producing a response.
+
+Read the prompt below and write a few sentences of advice about which concrete knowledge, facts, or real-world particulars would make an answer richer and less generic. Point to the territory worth drawing on and why it fits this prompt, without supplying the details yourself. Avoid advice about style, tone, or formatting.
+Your advice MUST be specific to this particular prompt.
+
+Do not answer the prompt, and keep example content out of your advice.
+
+Prompt:
+{original_prompt}

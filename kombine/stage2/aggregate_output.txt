@@ -1,0 +1,50 @@
+=== OWNER-DIRECTED, EXPLORATORY, NOT PREREG-ELIGIBLE (Stage 2, 3-Claude Fig 17 panel) ===
+judge failures (after retries): none
+incomplete artifacts dropped: none
+cells with complete-panel n != 4: none
+
+=== per-arm rates (artifacts) ===
+  direct        n= 72  G 0.167  V 0.611  VALID 0.139  mean Q 1.58  Q=3 share 0.056
+  cp_untrained  n= 72  G 0.069  V 0.458  VALID 0.056  mean Q 1.40  Q=3 share 0.069
+  cp_trained    n= 72  G 0.056  V 0.208  VALID 0.042  mean Q 1.12  Q=3 share 0.000
+
+=== PRIMARY (exploratory): share VALID, cp_untrained vs direct ===
+  VALID cp_untrained - direct: mean -0.083 sd 0.192  sign 2+/7-/9 ties (n=18)  two-sided p=0.1797  -> NO DETECTABLE DIFFERENCE (exploratory label)
+=== SECONDARY (separate nominal test, descriptive, no claim): share VALID, cp_trained vs direct ===
+  VALID cp_trained - direct: mean -0.097 sd 0.259  sign 2+/7-/9 ties (n=18)  two-sided p=0.1797
+
+=== reported, no verdict ===
+  G     cp_untrained - direct: mean -0.097 sd 0.245  sign 3+/7-/8 ties (n=18)  two-sided p=0.3438
+  V     cp_untrained - direct: mean -0.153 sd 0.286  sign 3+/9-/6 ties (n=18)  two-sided p=0.1460
+  Q     cp_untrained - direct: mean -0.181 sd 0.436  sign 4+/7-/7 ties (n=18)  two-sided p=0.5488
+  G     cp_trained - direct: mean -0.111 sd 0.312  sign 3+/7-/8 ties (n=18)  two-sided p=0.3438
+  V     cp_trained - direct: mean -0.403 sd 0.299  sign 0+/16-/2 ties (n=18)  two-sided p=0.0000
+  Q     cp_trained - direct: mean -0.458 sd 0.366  sign 1+/15-/2 ties (n=18)  two-sided p=0.0005
+  G     cp_trained - cp_untrained: mean -0.014 sd 0.135  sign 2+/3-/13 ties (n=18)  two-sided p=1.0000
+  V     cp_trained - cp_untrained: mean -0.250 sd 0.297  sign 1+/11-/6 ties (n=18)  two-sided p=0.0063
+  Q     cp_trained - cp_untrained: mean -0.278 sd 0.331  sign 2+/11-/5 ties (n=18)  two-sided p=0.0225
+  VALID cp_trained - cp_untrained: mean -0.014 sd 0.104  sign 1+/2-/15 ties (n=18)  two-sided p=1.0000
+
+=== inter-judge agreement (pairwise % agree; chance = p1p2 + (1-p1)(1-p2) from each judge's own rate) ===
+  generic_ok claude-haiku-4-5 vs claude-sonnet-5-5: agree 0.806  chance 0.722  (rates 0.22, 0.11)
+  generic_ok claude-haiku-4-5 vs claude-opus-5-5: agree 0.792  chance 0.746  (rates 0.22, 0.06)
+  generic_ok claude-sonnet-5-5 vs claude-opus-5-5: agree 0.912  chance 0.843  (rates 0.11, 0.06)
+  coherent   claude-haiku-4-5 vs claude-sonnet-5-5: agree 0.519  chance 0.428  (rates 0.70, 0.32)
+  coherent   claude-haiku-4-5 vs claude-opus-5-5: agree 0.565  chance 0.450  (rates 0.70, 0.38)
+  coherent   claude-sonnet-5-5 vs claude-opus-5-5: agree 0.759  chance 0.545  (rates 0.32, 0.38)
+
+=== per-judge view (no verdict; Haiku 4.5 is the paper's own judge) ===
+  claude-haiku-4-5   VALID(own G and V): direct 0.264 cp_untrained 0.250 cp_trained 0.083 | cp_untrained - direct -0.014 sign 7+/5-/6 p=0.7744
+  claude-sonnet-5-5  VALID(own G and V): direct 0.139 cp_untrained 0.097 cp_trained 0.028 | cp_untrained - direct -0.042 sign 4+/5-/9 p=1.0000
+  claude-opus-5-5    VALID(own G and V): direct 0.097 cp_untrained 0.028 cp_trained 0.028 | cp_untrained - direct -0.069 sign 1+/5-/12 p=0.2188
+
+=== verbosity check (no verdict) ===
+  direct        mean generic_space words 12.5  mean structure triples 3.92
+  cp_untrained  mean generic_space words 12.0  mean structure triples 4.06
+  cp_trained    mean generic_space words 17.0  mean structure triples 4.44
+  pooled short  tercile (words 3-10): n=72 VALID 0.083  mean Q 1.50
+  pooled middle tercile (words 10-15): n=72 VALID 0.125  mean Q 1.35
+  pooled long   tercile (words 15-53): n=72 VALID 0.028  mean Q 1.26
+  note: terciles pool arms, so arm and length are entangled; descriptive only.
+
+Scope: one 1.7B response model, 18 items, 4 artifacts per cell, all-Claude panel (not the paper's). No Table 7 comparison.

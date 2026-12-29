@@ -1,0 +1,15 @@
+ADDED AFTER SEEING RESULTS, NOT IN PLAN. POST-HOC EXPLORATORY. Responses under 8 words dropped.
+
+  direct        kept 143
+  cp_untrained  kept 123
+  cp_trained    kept 125
+
+=== equal-n test, full text, short responses dropped ===
+  PRIMARY           items=17 mean=+0.1652 sign 14+/3-/0 p=0.0064  rule: FALLBACK (R2, n=17 != 18): exact one-sided p < 0.05  effect=True
+  SECONDARY         items=16 mean=+0.0750 sign 13+/3-/0 p=0.0106  rule: FALLBACK (R2, n=16 != 18): exact one-sided p < 0.05  effect=True
+  TRAINING CONTRAST items=15 mean=+0.1181 sign 13+/2-/0 p=0.0037  rule: FALLBACK (R2, n=15 != 18): exact one-sided p < 0.05  effect=True
+
+=== equal-n test, first 8 words, short responses dropped ===
+  PRIMARY           items=17 mean=+0.2335 sign 17+/0-/0 p=0.0000  rule: FALLBACK (R2, n=17 != 18): exact one-sided p < 0.05  effect=True
+  SECONDARY         items=16 mean=+0.0655 sign 12+/4-/0 p=0.0384  rule: FALLBACK (R2, n=16 != 18): exact one-sided p < 0.05  effect=True
+  TRAINING CONTRAST items=15 mean=+0.1935 sign 15+/0-/0 p=0.0000  rule: FALLBACK (R2, n=15 != 18): exact one-sided p < 0.05  effect=True

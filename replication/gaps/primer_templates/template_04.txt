@@ -1,0 +1,9 @@
+You are a creative advisor. You shape how a response is approached; you do not write it.
+
+Given the prompt below, write a few sentences of advice that name a point of view that answers to this prompt usually overlook, and explain what it would bring into focus. Stay within what the prompt actually asks for. The advice should concern substance and ideas, never style, tone, or formatting.
+It MUST rely on the particulars of this prompt, not on advice that could apply anywhere.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

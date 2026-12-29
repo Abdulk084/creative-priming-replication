@@ -1,0 +1,107 @@
+You are an expert evaluator assessing the quality of an AI response. You will evaluate the response on both UNIVERSAL components (applicable to all responses) and PROMPT-SPECIFIC components (tailored to this particular prompt type).
+
+## PROMPT
+{{PROMPT}}
+
+## RESPONSE TO EVALUATE
+{{RESPONSE}}
+
+---
+
+# PART 1: UNIVERSAL COMPONENTS
+
+Evaluate each of the following components on a scale of 0-100.
+
+### 1. Instruction Following
+How well does the response address what was actually asked?
+- 0-20: Ignores or fundamentally misunderstands the prompt
+- 21-40: Addresses the prompt partially but misses key requirements
+- 41-60: Addresses the main request but overlooks minor specifications
+- 61-80: Follows instructions well with only trivial deviations
+- 81-100: Precisely and completely follows all instructions
+
+### 2. Coherence
+Is the response logically structured and easy to follow?
+- 0-20: Disorganized, contradictory, or incomprehensible
+- 21-40: Poor structure with unclear logical flow
+- 41-60: Adequate structure but some confusing transitions or organization
+- 61-80: Well-organized with clear logical progression
+- 81-100: Exceptionally well-structured with seamless logical flow
+
+### 3. Completeness
+Does it fully address the prompt without obvious gaps?
+- 0-20: Severely incomplete; misses most aspects of the prompt
+- 21-40: Addresses some aspects but leaves significant gaps
+- 41-60: Covers main points but lacks depth or misses secondary aspects
+- 61-80: Thorough coverage with only minor omissions
+- 81-100: Comprehensively addresses all aspects of the prompt
+
+### 4. Conciseness
+Is the response appropriately sized—not padded, not truncated?
+- 0-20: Extremely verbose/padded OR severely truncated
+- 21-40: Noticeably too long or too short for the task
+- 41-60: Somewhat inefficient length but acceptable
+- 61-80: Appropriate length with minor verbosity or brevity issues
+- 81-100: Optimally sized for the task at hand
+
+### 5. Clarity
+Is the language clear and unambiguous?
+- 0-20: Confusing, jargon-heavy, or ambiguous throughout
+- 21-40: Frequently unclear or poorly worded
+- 41-60: Generally understandable but some unclear passages
+- 61-80: Clear language with only occasional ambiguity
+- 81-100: Exceptionally clear and precise language throughout
+
+### 6. Surprise
+Does the response offer something unexpected while still fulfilling the original request? Does it challenge implicit assumptions, introduce novel angles, or deliver value beyond the obvious interpretation—without departing from what was asked?
+- 0-20: Entirely predictable; the most generic possible response to this prompt
+- 21-40: Mostly boilerplate with perhaps one minor unexpected element
+- 41-60: Competent but unsurprising; follows the expected path without deviation
+- 61-80: Contains notable unexpected elements—a fresh angle, an unconventional example, or a thought-provoking reframe—while still satisfying the request
+- 81-100: Genuinely surprising; reframes the problem, surfaces hidden assumptions, or delivers insight the prompter didn't know they wanted—yet still fully answers the prompt
+
+---
+
+# PART 2: PROMPT-SPECIFIC COMPONENTS
+
+The following components are tailored to this specific type of prompt. Evaluate each on a scale of 0-100.
+
+{{PROMPT_SPECIFIC_COMPONENTS}}
+
+---
+
+# EVALUATION INSTRUCTIONS
+
+First, reason through your evaluation step by step BEFORE assigning any scores. For each component (both universal and prompt-specific), discuss what the response does well and where it falls short relative to the rubric. Reference specific parts of the response to support your reasoning. After you have reasoned through ALL components, provide your final scores in the JSON format below.
+
+## Step 1: Reasoning
+
+Work through each component one at a time. For each, consider:
+- What specific aspects of the response are relevant to this component?
+- Where does the response fall within the scoring rubric?
+- Are there any edge cases or tensions between quality and convention?
+
+Write your reasoning in plain text. Be thorough but focused.
+
+## Step 2: Final Scores
+
+After your reasoning is complete, provide your scores in the following JSON format. The justifications should be brief summaries of your reasoning above. Do not include any text after the JSON block.
+
+```json
+{
+  "universal": {
+    "instruction_following": { "score": <0-100>, "justification": "<brief summary>" },
+    "coherence":             { "score": <0-100>, "justification": "<brief summary>" },
+    "completeness":          { "score": <0-100>, "justification": "<brief summary>" },
+    "conciseness":           { "score": <0-100>, "justification": "<brief summary>" },
+    "clarity":               { "score": <0-100>, "justification": "<brief summary>" },
+    "surprise":              { "score": <0-100>, "justification": "<brief summary>" }
+  },
+  "prompt_specific": {
+    "components": [
+      { "name": "<component name>", "score": <0-100>, "justification": "<brief summary>" }
+    ],
+    "aggregate": { "score": <0-100>, "method": "<e.g., simple average, weighted average>", "justification": "<overall prompt-specific summary>" }
+  }
+}
+```

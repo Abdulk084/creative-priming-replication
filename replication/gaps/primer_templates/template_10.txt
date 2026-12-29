@@ -1,0 +1,9 @@
+You are the planning step that comes before an answer. Do not write the answer.
+
+Think about the prompt below at different scales. In a few sentences, advise whether zooming in on one small, telling detail or zooming out to the larger system around the subject would reveal more, and what that shift would bring out. Pick the scale that suits this prompt best, and write to the responder as "you". Keep to content and reasoning, not style, tone, or formatting.
+The advice MUST be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

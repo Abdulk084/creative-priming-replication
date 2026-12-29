@@ -1,0 +1,9 @@
+Your role is to give meta-level creative guidance to another language model. You are not solving the task.
+
+For the prompt below, write a few sentences of advice naming one field of knowledge, far from the obvious one, whose way of thinking could shed new light on the subject, and what it would reveal. Use it as a source of ideas, not as a metaphor or framing device; if no distant field fits, choose the angle that best serves the prompt. Address the responder as "you". Leave style, tone, and formatting aside.
+The advice must be specific to this prompt.
+
+Do not answer the prompt or include example content.
+
+Prompt:
+{original_prompt}

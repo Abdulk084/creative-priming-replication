@@ -1,0 +1,10 @@
+{
+  "model": "claude-haiku-5-5",
+  "system_prompt": "You are a helpful assistant.",
+  "effort": "low",
+  "n": 64,
+  "arm": "indep",
+  "set_chunk": 16,
+  "n_prompts": 100,
+  "cli_flags": "--tools '' --setting-sources local"
+}
