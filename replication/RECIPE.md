@@ -2,7 +2,12 @@
 
 Source: Albalak, Gabriel, D'Ambrosio, Lehman, Stanley, "Creative Priming:
 Decoupling Process from Product to Escape the Creative Paradox", Lila Sciences, arXiv 2611.11740.
-Paper, LaTeX source and the authors' prompt templates: `paper/`.
+The authors' prompt templates: `paper/source/` (the paper itself is not included; read it on arXiv).
+
+> **Read this first.** This recipe was written BEFORE the runs, as the plan. Some planned values changed. What actually ran is in [RESULTS_trained.md](RESULTS_trained.md) and [gaps/GAPS.md](gaps/GAPS.md). The main differences:
+> - **delta in the std:** we ran **1e-12** (inside the square root, population variance, float64; GAPS G3), not the 1e-4 planned in section 3. The paper does not state it.
+> - **Training type:** every trained model in the results (CP, DGRPO, DARLING) was **fully fine-tuned** on H100 GPUs. LoRA (r 64) configs exist in `configs/` as a fallback only; no reported result uses LoRA.
+> - **Where it ran:** training and 1.7B evaluation ran on rented GPUs, with the paper's eval judge (Qwen3-235B-A22B-Instruct-2507 via OpenRouter), not the Mac-only setup in section 4. Only the Qwen3-8B answers for the untrained test were generated on the Mac (mlx_lm).
 
 ## 1. What is trained
 
@@ -72,11 +77,11 @@ Advantage: (r - mean)/sqrt(var + delta) within the 8 primers of a prompt.
 | Gap | Default |
 |---|---|
 | Clip epsilon | 0.2 |
-| KL weight beta | 0.04 |
-| delta in the std | 1e-4 |
+| KL weight beta | planned 0.04; ran 0.001 (GAPS G2) |
+| delta in the std | 1e-4 (planned; **ran 1e-12**, see the note at the top) |
 | Primer length, thinking for primer | max 512 tokens, thinking off |
 | Thinking and length for responses during training | thinking off, max 1,024 tokens (pilot) |
-| The other 31 primer templates | use the single published template |
+| The other 31 primer templates | planned: the single published template; ran: a pool of 32, 31 written by us plus the published one, which is used at eval (GAPS G11, `gaps/primer_templates/`) |
 | How eval quality combines universal and prompt-specific parts | mean over all components |
 | Quality sweep range for AUC-qual and VUS | 0..100 step 1 |
 | Optimizer, warmup | AdamW, no warmup |
@@ -85,7 +90,7 @@ Advantage: (r - mean)/sqrt(var + delta) within the 8 primers of a prompt.
 
 | Role | Paper | This Mac |
 |---|---|---|
-| Primer (trained) | Qwen3-8B full FT | Qwen3-1.7B, LoRA (full FT if memory allows) |
+| Primer (trained) | Qwen3-8B full FT | Qwen3-1.7B, LoRA (full FT if memory allows); **ran: full FT on H100s** |
 | Response (frozen) | Qwen3-8B | Qwen3-1.7B served with MLX |
 | Reward model | Skywork-V2-Llama-3.1-8B | same (keeps T = -5.0 meaningful) |
 | Training embeddings | Qwen3-Embedding-0.6B | same |

@@ -1,0 +1,13 @@
+POST HOC, descriptive. Exp 3, cp_trained vs direct, 18 pairs x 8.
+parsed cp_trained blends:                           140/144
+concept name in OWN primer (case-sensitive):        57/140   pairs with any: 18/18
+concept name in OWN primer (case-insensitive):      63/140
+concept name in ANY OTHER primer of the same pair:  2/140
+NULL: direct names in any trained primer, same pair:0/143
+primers containing the phrase 'generic space':     135/144
+whole generic_space literal in own primer:          13/140 case-sensitive, 16/140 case-insensitive
+VALID among own-name hits: 0/57;  among the rest: 1/83  (direct: 12/144)
+concept name inside the scored 8-word prefix (case-insensitive): 0/140
+whole scored prefix verbatim in OWN primer:         18/140  (full 8-word 8, shorter 10)
+whole scored prefix verbatim in ANY OTHER primer:   1/140
+Keep apart: 'primer already named the concept' vs 'primer already contained the scored text'.

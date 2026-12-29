@@ -70,6 +70,8 @@ Here is an example I picked, from the real answers for photosynthesis + bread:
 
 When I checked afterwards, 17 of the 140 primed shared parts were short titles like that one. The share of answers the judges called coherent fell from 49% to 16%, and all three judges saw the drop.
 
+*Added later (2026-12-29, also checked after the fact):* the other agents noticed that my trained primer often writes the answer itself, although its instructions say not to. In 57 of the 140 primed answers, the primer already named the final idea (for another primer of the same pair: 2). In 18 of the 140, the primer already contained the exact text my variety measure scores (the first words of the shared part); for another primer of the same pair, that happened once. So on Kombine, part of what the "advice" carries is the answer. That alone does not explain the low validity: when the primer did not name the idea, only 1 of 83 answers passed. The counts are in `kombine/exp3/posthoc/primer_leak_output.txt`.
+
 ## What I think it means
 
 Researchers usually define creativity as two things together: **new** and **useful**, or in Runco and Jaeger's words, original and effective (["The Standard Definition of Creativity", 2012](https://doi.org/10.1080/10400419.2012.650092)). That new and useful can pull against each other is a well-known idea, not mine.
